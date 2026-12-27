@@ -108,6 +108,50 @@ footer{max-width:1320px;margin:0 auto;padding:4px 20px 28px;color:var(--mute);fo
 [data-tab=round] .o-rect,[data-tab=rect] .o-round{display:none}
 [data-tab=round] .o-round.s6,[data-tab=rect] .o-rect.s6{grid-column:span 12}
 [data-tab=rect] #flowCard{grid-column:span 12}
+#sys{display:none}
+[data-tab=system] #sys{display:block}
+[data-tab=system] .calc-only{display:none!important}
+[data-tab=system] .bar,[data-tab=system] main{max-width:1800px}
+.sbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 14px;margin-bottom:10px}
+.sbar .row{flex-wrap:wrap}
+.sbar select,.sbar input[type=text]{width:170px}
+.totals{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;padding:10px 14px;margin-bottom:10px}
+.totals span{color:var(--mute);font-size:12.5px}.totals b{font:600 15px var(--num);color:var(--ink);margin-left:5px}
+.totals .low b,.stab td.low{color:var(--bad);font-weight:600}
+.canvas text.fast{fill:var(--bad);font-weight:700}
+.sgrid{display:grid;grid-template-columns:104px minmax(0,1fr) 300px;gap:10px;align-items:stretch}
+.stools{display:flex;flex-direction:column;gap:5px;padding:10px 8px}
+.stools button{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:5px 2px;font-weight:600;font-size:12px}
+.stools button:hover{border-color:var(--acc)}
+.stools button[aria-pressed=true]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.stools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stools label{font-size:12px;color:var(--mute);font-weight:600;margin-top:6px}
+.stools select{padding:4px 5px;font-size:12.5px}
+.canvas{position:relative;border:1px solid var(--line);border-radius:10px;background:#fff;height:max(460px,calc(100vh - 330px));overflow:hidden}
+.canvas>svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.canvas>svg.sel{cursor:default}.canvas>svg.pan{cursor:grabbing}
+.canvas text{font:500 11.5px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.canvas text.s{fill:var(--mute);font-size:11px}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:5px}
+.shint{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#ffffffe8;border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:12.5px;color:var(--mute);pointer-events:none}
+.shint.bad{border-color:var(--bad-line);background:var(--bad-bg);color:var(--bad);font-weight:600}
+.props{padding:12px 14px;overflow:auto;height:max(460px,calc(100vh - 330px))}
+.props h2{margin-bottom:10px}.props h3{font-size:12.5px;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.props .f{margin-bottom:9px}.props .hint+.f{margin-top:10px}.props .f>label{font-size:12px;margin-bottom:3px}
+.props input[type=text],.props select{padding:5px 8px}
+.props .two{gap:8px}
+.props .err-t{color:var(--bad);font-size:12px;margin:3px 0 0}
+.props dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0;font-size:12.5px}.props dt{color:var(--mute)}.props dd{margin:0;font-family:var(--num);text-align:right}
+.dev{border:1px solid var(--line);border-radius:7px;padding:8px;margin-bottom:7px}
+.issues{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.issues button{border:1px solid var(--bad-line);background:var(--bad-bg);color:var(--bad);border-radius:7px;padding:4px 10px;font-size:12.5px;font-weight:600;text-align:left}
+.issues button.w{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+.stab{margin-top:10px}
+.stab .tw{max-height:360px;overflow:auto;margin-top:10px}
+.stab th{position:sticky;top:0;background:var(--card)}
+.stab tr.on td{background:var(--acc-soft)}
+.stab td button{border:0;background:none;padding:0;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:1080px){.sgrid{grid-template-columns:minmax(0,1fr)}.stools{flex-direction:row;flex-wrap:wrap;align-items:center}.stools button{width:74px}.stools select{width:80px}.props{height:auto}.canvas{height:60vh;min-height:380px}}
 @media(max-width:1250px){#eRound,#eRect{grid-column:span 12}}
 @media(max-width:1080px){.s3,.s4,.s5,.s6,.s7{grid-column:span 6}#flowCard{grid-column:span 12}}
 @media(max-width:760px){.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.bar,main{padding-left:12px;padding-right:12px}.card{padding:14px}.brand{width:100%}}
@@ -117,20 +161,53 @@ footer{max-width:1320px;margin:0 auto;padding:4px 20px 28px;color:var(--mute);fo
 <body>
 <div id="app" data-tab="all">
 <header><div class="bar">
-  <div class="brand"><h1>Vent Calculator<small>v1.3</small></h1><p>Round and rectangular sheet-metal duct sizing, metric SI</p></div>
-  <label class="row"><span class="unit">Air temperature</span><input type="text" inputmode="decimal" id="temp" style="width:62px"><span class="unit">°C, <output id="rho"></output></span></label>
-  <button class="btn" id="reset">Reset</button>
-  <button class="btn pri" id="export">Export report</button>
+  <div class="brand"><h1>Vent Calculator<small>v1.6</small></h1><p>Duct sizing and duct systems, metric SI</p></div>
+  <label class="row calc-only"><span class="unit">Air temperature</span><input type="text" inputmode="decimal" id="temp" style="width:62px"><span class="unit">°C, <output id="rho"></output></span></label>
+  <button class="btn calc-only" id="reset">Reset</button>
+  <button class="btn pri calc-only" id="export">Export report</button>
 </div></header>
 <main>
   <div class="tools">
     <div class="seg" id="tabs" role="group" aria-label="View">
-      <button data-t="all">Complete workspace</button><button data-t="round">Round</button><button data-t="rect">Rectangular</button>
+      <button data-t="all">Complete workspace</button><button data-t="round">Round</button><button data-t="rect">Rectangular</button><button data-t="system">System</button>
     </div>
-    <label class="switch"><input type="checkbox" id="auto">Auto-size to target velocity</label>
+    <label class="switch calc-only"><input type="checkbox" id="auto">Auto-size to target velocity</label>
   </div>
-  <div id="banner" role="alert" hidden></div>
-  <div class="grid">
+  <div id="banner" class="calc-only" role="alert" hidden></div>
+  <div id="sys">
+    <div class="card sbar">
+      <span class="row"><label class="unit" for="sysPick">System</label><select id="sysPick"></select><button class="btn sm" data-act="addSys">Add</button><button class="btn sm" data-act="copySys">Duplicate</button><button class="btn sm" data-act="delSys">Delete</button></span>
+      <span class="row"><label class="unit" for="projName">Project</label><input type="text" id="projName" maxlength="100" placeholder="Project name"><button class="btn sm" data-act="newProj">New</button><button class="btn sm" data-act="open">Open…</button><button class="btn sm pri" data-act="saveFile">Save file</button></span>
+      <span class="row"><button class="btn sm" data-act="undo">Undo</button><button class="btn sm" data-act="redo">Redo</button></span>
+      <span class="unit" id="sysSaved" role="status"></span>
+      <input type="file" id="projFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="card totals" id="sysTotals" aria-live="polite"></div>
+    <div class="sgrid">
+      <div class="card stools" id="sysTools" role="group" aria-label="Drawing tools">
+        <button data-tool="select" title="Select and move (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></svg>Select</button>
+        <button data-tool="unit" title="Air unit (U)"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><circle cx="12" cy="12" r="3.6"/></svg>Air unit</button>
+        <button data-tool="duct" title="Duct (D)"><svg viewBox="0 0 24 24"><path d="M3 8h10v12M3 14h4v6"/></svg>Duct</button>
+        <button data-tool="riser" title="Vertical duct (R)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 16V8M9 11l3-3 3 3"/></svg>Vertical</button>
+        <button data-tool="terminal" title="Terminal (T)"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/><path d="M5 5l14 14M19 5L5 19"/></svg>Terminal</button>
+        <button data-tool="grille" title="Grille in the wall of a duct (G)"><svg viewBox="0 0 24 24"><path d="M2 12h20M2 20h20M6 12V7h12v5M9 7v5M12 7v5M15 7v5"/></svg>Duct grille</button>
+        <button data-tool="flow" title="Airflow at an end or branch, layout beyond not known yet (A)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M7.500 12h8M12.500 8.500L16 12l-3.500 3.500"/></svg>Airflow</button>
+        <button data-tool="cap" title="Close an open end (E)"><svg viewBox="0 0 24 24"><path d="M3 8h13M3 16h13M17 5v14"/></svg>End cap</button>
+        <label for="sysSnap">Grid</label><select id="sysSnap"><option value="0.25">Fine</option><option value="0.5" selected>Normal</option><option value="1">Coarse</option></select>
+        <label for="sysLabels">Duct labels</label><select id="sysLabels"></select>
+      </div>
+      <div class="canvas" id="sysCanvas"><svg id="sk" role="img" aria-label="System sketch. The tables below list the same elements."></svg>
+        <div class="zoom"><button class="btn sm" data-act="zoomIn" aria-label="Zoom in">+</button><button class="btn sm" data-act="zoomOut" aria-label="Zoom out">−</button><button class="btn sm" data-act="fit">Fit</button></div>
+        <div class="shint" id="sysHint" role="status"></div></div>
+      <div class="card props" id="props"></div>
+    </div>
+    <div class="issues" id="sysIssues"></div>
+    <details class="card stab" open><summary>Results<span id="sysCount"></span></summary>
+      <div class="seg" id="sysTabs" role="group" aria-label="Table" style="margin-top:12px"><button data-y="ducts">Ducts</button><button data-y="terminals">Terminals</button><button data-y="fittings">Fittings and devices</button></div>
+      <div class="tw" id="sysTable"></div></details>
+    <p class="hint">Losses of tees, elbows with guide vanes, dampers and louvres are typical values and indicative only; the range next to a result shows their effect. Other elbows: SMACNA table A-7. Reducers and flexible ducts: Helios. Duct sizes are set by hand.</p>
+  </div>
+  <div class="grid calc-only">
 
     <section class="card s4" id="flowCard">
       <div class="head"><h2>Airflow and velocity</h2></div>
@@ -180,7 +257,7 @@ footer{max-width:1320px;margin:0 auto;padding:4px 20px 28px;color:var(--mute);fo
       <p class="hint">Loss = coefficient × velocity pressure. ζ includes the angle and Reynolds corrections. Bend plane “W” means the width lies in the plane of the bend (a turn to the side), “H” means a turn up or down.</p></section>
   </div>
 </main>
-<footer>Friction: Darcy–Weisbach with Colebrook, roughness 0.09 mm, sea-level air. Elbows: SMACNA HVAC Systems Duct Design, table A-7. Sizes: EN 1506 and EN 1505, plus made-to-order sides. Velocity presets are typical design values; check them against your project specification and noise criteria. All calculations run in this file, nothing is sent anywhere.</footer>
+<footer class="calc-only">Friction: Darcy–Weisbach with Colebrook, roughness 0.09 mm, sea-level air. Elbows: SMACNA HVAC Systems Duct Design, table A-7. Sizes: EN 1506 and EN 1505, plus made-to-order sides. Velocity presets are typical design values; check them against your project specification and noise criteria. All calculations run in this file, nothing is sent anywhere.</footer>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlgT"><form method="dialog">
@@ -230,10 +307,12 @@ var Calc = (function () {
   }
 
   // Darcy friction factor: laminar below Re 2300, otherwise Colebrook
-  function frictionFactor(Re, D) {
+  // eps = roughness in m, galvanized sheet steel when omitted
+  function frictionFactor(Re, D, eps) {
     if (Re < 2300) return 64 / Re;
+    if (eps == null) eps = ROUGHNESS;
     var x = 7; // 1/sqrt(f)
-    for (var i = 0; i < 40; i++) x = -2 * Math.log10(ROUGHNESS / (3.7 * D) + 2.51 * x / Re);
+    for (var i = 0; i < 40; i++) x = -2 * Math.log10(eps / (3.7 * D) + 2.51 * x / Re);
     return 1 / (x * x);
   }
 
@@ -392,7 +471,699 @@ var Calc = (function () {
 
   return { ROUND: ROUND, ROUND_ADDITIONAL: ROUND_ADDITIONAL, SIDES: SIDES, SIDES_NONSTD: SIDES_NONSTD, PRESETS: PRESETS,
     ELBOWS: ELBOWS, toM3s: toM3s, fromM3s: fromM3s, air: air, frictionFactor: frictionFactor, round: round, rect: rect,
-    equivalentDiameter: equivalentDiameter, elbow: elbow, losses: losses, sizeRound: sizeRound, sizeRect: sizeRect, status: status, limit: limit };
+    equivalentDiameter: equivalentDiameter, interp: interp, elbow: elbow, losses: losses, sizeRound: sizeRound, sizeRect: sizeRect, status: status, limit: limit };
+})();
+</script>
+<script id="net">
+/* ---------- Duct network: pure functions, no DOM. Tested by tests/net.test.mjs ----------
+   system = { kind: 'supply'|'extract', temp: °C, flexFactor: 7, nodes: [], ducts: [] }; flows in m3/s, lengths in m, sizes in mm, losses in Pa
+   node   = { id, type: 'unit', available: Pa|null }
+          | { id, type: 'terminal', q, dp }                         dp = total pressure loss of the terminal
+          | { id, type: 'grille', q, dp, elbow, zeta, zetaReducer } grille in the wall of a duct: one duct, or two when the air runs on
+          | { id, type: 'cap' }                                     closed end, no airflow
+          | { id, type: 'joint', elbow, main, zeta, zetaReducer }
+              elbow (2 ducts)  = { angle, type: 'auto' | key of Calc.ELBOWS, ratio, plane: 'W'|'H' }
+              main  (3 ducts)  = id of the straight run away from the unit; empty = T end, both arms are branches
+              zeta, zetaReducer = { ductId: value }, own coefficients for the fitting or reducer in front of that duct
+   duct   = { id, a, b, length, shape: 'round', d, flex } | { id, a, b, length, shape: 'rect', w, h }, plus devices: [{ type: 'damper'|'louvre'|'device', zeta | dp, label } | { type: 'curve', model: key of Net.CURVES }]
+   Every loss is { lo, def, hi }. A fitting belongs to the duct on its far side, seen from the unit. */
+var Net = (function () {
+  'use strict';
+
+  /* All provisional coefficients are kept here, so better data can replace them. lo and hi are the ends of the typical range.
+     The table gives no reference velocity. Assumed: the velocity in the arm that the loss belongs to. */
+  var ZETA = {
+    teeMain: { lo: 0.1, def: 0.3, hi: 0.5, label: 'Tee, straight run' },
+    teeBranch: { lo: 0.5, def: 1, hi: 1.5, label: 'Tee, branch' },
+    vanedElbow: { lo: 0.15, def: 0.25, hi: 0.25, label: 'Radius elbow with guide vanes' },
+    damper: { lo: 0.1, def: 0.15, hi: 0.2, label: 'Damper, open' },
+    louvre: { lo: 2, def: 2.75, hi: 3.5, label: 'Wall louvre' }
+  };
+  var SOURCES = { typical: 'Typical range, indicative', smacna: 'SMACNA HVAC Systems Duct Design, table A-7', helios: 'Helios catalogue charts', own: 'User value' };
+  var FLEX_FACTOR = 7; // Helios p. 14: flexible hose, relative to the friction of a perfectly smooth pipe
+
+  // Helios fig. 14, contraction, read off the chart: coefficient at the higher velocity against c1/c2.
+  // The curves end near 0.63; from there a straight line to zero for equal sections.
+  var CON_X = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 1], CON_C = [0.155, 0.146, 0.122, 0.097, 0.074, 0.050, 0.028, 0];
+  // Helios fig. 15, expansion: the curves follow dp = rho/2 (c1 - c2)^2
+  function reducerZeta(v1, v2) { // in the direction of flow, for the velocity pressure at the higher velocity
+    return v1 > v2 ? Math.pow(1 - v2 / v1, 2) : Calc.interp(CON_X, CON_C, v1 / v2);
+  }
+
+  // Helios catalogue p. 292-295, read off the charts: total loss in Pa against the velocity in m/s
+  var CURVES = {
+    VK: { label: 'Helios VK, overpressure shutter', v: [2, 3, 4, 5, 6, 7, 8, 9, 10], dp: [12, 15.5, 19.5, 25.5, 33, 43, 55, 69, 87] },
+    RSK: { label: 'Helios RSK, backdraught damper', v: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], dp: [15, 15.5, 16, 16.5, 17, 17.4, 18, 18.9, 20.1, 21.5, 23] },
+    RVS: { label: 'Helios RVS, spring damper', v: [0, 5, 10, 12.5, 14, 15, 16, 17.5, 20], dp: [30, 30.5, 30, 30, 31.5, 33.7, 37.5, 45, 60] },
+    RVM: { label: 'Helios RVM, motorised damper', v: [0, 2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20], dp: [0, 1.3, 3.9, 8.5, 15, 23.3, 33.5, 46.5, 60] },
+    RAG: { label: 'Helios RAG, wall louvre', v: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14], dp: [0, 1.5, 5, 10, 17, 29, 45, 66, 90, 115, 143, 200, 260] },
+    WSG: { label: 'Helios WSG, wall louvre', v: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4], dp: [0, 1.5, 5, 13, 25, 41, 59, 79, 100] }
+  };
+  // Cairox data sheets A02.010.6-9BIS (2025/2026). ak = effective area in m2; static loss = k * vk^2 with vk = q / ak, fitted to the tables (within 0.6 Pa).
+  // The same loss is used for extract air. od = duct diameters for each grille height.
+  var ROUND_FIT = { 75: [150, 300], 100: [300, 500], 150: [500, 900], 200: [900, 1201] };
+  var GRILLES = {
+    'SPN-V': { label: 'Cairox SPN-V, single deflection', shape: 'round', k: 0.776, od: ROUND_FIT, ak: areas([0.0086, 0.0121, 0.0139, 0.0196, 0.0256, 0.0319, 0.0361, 0.0449, 0.0634, 0.0729, 0.0827, 0.1029, 0.1343, 0.1894], 'round') },
+    'SPN-VH': { label: 'Cairox SPN-VH, double deflection', shape: 'round', k: 0.776, od: ROUND_FIT, ak: areas([0.0069, 0.0097, 0.0111, 0.0157, 0.0205, 0.0255, 0.0289, 0.0359, 0.0507, 0.0584, 0.0662, 0.0823, 0.1074, 0.1515], 'round') },
+    'SDN-V': { label: 'Cairox SDN-V, single deflection', shape: 'rect', k: 0.44, ak: areas([0.0111, 0.018, 0.025, 0.0285, 0.032, 0.0389, 0.0494, 0.0529, 0.0598, 0.0668, 0.0807, 0.1016, 0.1365], 'rect') },
+    'SDN-VH': { label: 'Cairox SDN-VH, double deflection', shape: 'rect', k: 0.44, ak: areas([0.0088, 0.0144, 0.02, 0.0228, 0.0256, 0.0311, 0.0395, 0.0423, 0.0479, 0.0534, 0.0646, 0.0813, 0.1092], 'rect') }
+  };
+  function areas(list, shape) { // the columns of the data sheets; sizes in one column share one area
+    var cols = shape === 'round' ? ['200x75', '200x100', '300x75', '400x75 300x100', '500x75 400x100', '600x75 300x150', '500x100', '800x75 400x150 600x100', '800x100 500x150 400x200', '600x150', '1000x100 500x200', '800x150 600x200', '1000x150 800x200', '1000x200']
+      : ['200x100', '300x100', '400x100', '300x150', '500x100', '400x150 600x100', '500x150', '800x100 400x200', '600x150', '1000x100 500x200', '800x150 600x200', '1000x150 800x200', '1000x200'], r = {};
+    cols.forEach(function (c, i) { c.split(' ').forEach(function (s) { r[s] = list[i]; }); });
+    return r;
+  }
+  function grilleFits(model, size, d) { // d = the duct
+    var g = GRILLES[model], h = +size.split('x')[1];
+    if (g.shape !== d.shape || d.flex) return false;
+    return g.od ? d.d >= g.od[h][0] && d.d < g.od[h][1] : h + 35 <= Math.max(d.w, d.h); // the frame is 35 mm larger
+  }
+  function grille(model, size, q) { var g = GRILLES[model], v = q / g.ak[size]; return { size: size, v: v, dp: g.k * v * v }; }
+
+  function curveLoss(c, v) { // beyond the chart the loss grows with the square of the velocity
+    var end = c.v[c.v.length - 1];
+    return v > end ? c.dp[c.dp.length - 1] * v * v / (end * end) : Calc.interp(c.v, c.dp, v);
+  }
+
+  function same(z) { return { lo: z, def: z, hi: z }; }
+  function times(z, k) { return { lo: z.lo * k, def: z.def * k, hi: z.hi * k }; }
+  function plus(a, b) { return { lo: a.lo + b.lo, def: a.def + b.def, hi: a.hi + b.hi }; }
+  function num(v, min) { return typeof v === 'number' && isFinite(v) && v >= min; }
+  function own(map, id) { return map && num(map[id], -Infinity) ? map[id] : null; }
+
+  // LUKA standard: rectangular inner radius 100 mm; round R = D, but R = 100 mm for diameters 63 and 80
+  function autoRatio(r, plane) {
+    if (r.shape === 'round') return r.d <= 80 ? 100 / r.d : 1;
+    var side = plane === 'H' ? r.h : r.w;
+    return (100 + side / 2) / side;
+  }
+  function elbowZeta(r, e) {
+    var type = e.type || 'auto', side = e.plane === 'H' ? r.h : r.w;
+    // LUKA: guide vanes above 45 degrees when the side in the plane of the bend exceeds 400 mm
+    if (type === 'auto' && r.shape === 'rect' && e.angle > 45 && side > 400) return { zeta: ZETA.vanedElbow, src: 'typical', label: ZETA.vanedElbow.label, note: '' };
+    var auto = type === 'auto', x = { type: auto ? 'smooth' : type, angle: e.angle, ratio: auto ? autoRatio(r, e.plane) : e.ratio, plane: e.plane, qty: 1 };
+    var c = Calc.elbow(r, x);
+    return { zeta: same(c.C), src: 'smacna', label: 'Elbow, ' + Calc.ELBOWS[r.shape][x.type].label, note: c.note };
+  }
+  function elbowValid(shape, e) {
+    if (!num(e.angle, 0) || e.angle <= 0 || e.angle > 180) return false;
+    if (shape === 'rect' && e.plane !== 'W' && e.plane !== 'H') return false;
+    if (!e.type || e.type === 'auto') return true;
+    var def = Calc.ELBOWS.hasOwnProperty(shape) && Calc.ELBOWS[shape].hasOwnProperty(e.type) && Calc.ELBOWS[shape][e.type];
+    if (!def || def.only90 && e.angle !== 90) return false;
+    return !def.r || num(e.ratio, 0.01);
+  }
+
+  function sizeValid(d) { return d.shape === 'round' ? num(d.d, 1) : d.shape === 'rect' && num(d.w, 1) && num(d.h, 1) && !d.flex; }
+  function deviceValid(x) {
+    if (x.type === 'curve') return CURVES.hasOwnProperty(x.model);
+    if (x.dp != null) return num(x.dp, 0);
+    return x.zeta != null ? num(x.zeta, 0) : x.type === 'damper' || x.type === 'louvre';
+  }
+
+  function section(d, q, air, flexFactor) {
+    var still = q <= 0, r = d.shape === 'round' ? Calc.round(still ? 1e-9 : q, d.d, air) : Calc.rect(still ? 1e-9 : q, d.w, d.h, air);
+    if (still) { r.v = r.Re = r.pv = r.R = 0; return r; }
+    if (d.flex) { r.f = flexFactor * Calc.frictionFactor(r.Re, r.dh / 1000, 0); r.R = r.f / (r.dh / 1000) * r.pv; }
+    return r;
+  }
+
+  /* Checks the layout and orders the ducts from the unit outwards.
+     Error codes: 'badData' | 'duplicate' | 'noUnit' | 'manyUnits' | 'badDuct' | 'badSize' | 'badDevice' | 'tooMany' ducts at a node | 'loop' | 'unconnected'
+                  | 'deadEnd' no terminal at the end | 'terminalPlace' terminal inside the run | 'grillePlace' | 'capPlace' | 'noTerminal' no airflow at all | 'terminalFlow' | 'terminalLoss' | 'badTee' | 'badElbow' */
+  function trace(sys) {
+    var errors = [], node = Object.create(null), duct = Object.create(null), at = Object.create(null), order = [], kids = Object.create(null), into = Object.create(null);
+    var err = function (code, id) { errors.push({ code: code, id: id }); };
+    if (sys.kind !== 'supply' && sys.kind !== 'extract' || !num(sys.temp, -273) || sys.flexFactor != null && !num(sys.flexFactor, 1)) err('badData', null);
+    sys.nodes.forEach(function (n) {
+      if (node[n.id]) { err('duplicate', n.id); return; }
+      if (['unit', 'terminal', 'grille', 'cap', 'joint'].indexOf(n.type) < 0) err('badData', n.id);
+      node[n.id] = n; at[n.id] = []; kids[n.id] = [];
+    });
+    sys.ducts.forEach(function (d) {
+      if (duct[d.id]) { err('duplicate', d.id); return; }
+      duct[d.id] = d;
+      if (!node[d.a] || !node[d.b] || !num(d.length, 0)) { err('badDuct', d.id); return; }
+      if (!sizeValid(d)) err('badSize', d.id);
+      if (!(d.devices || []).every(deviceValid)) err('badDevice', d.id);
+      if (d.a === d.b) { err('loop', d.id); return; }
+      at[d.a].push(d); at[d.b].push(d);
+    });
+    var units = sys.nodes.filter(function (n) { return node[n.id] === n && n.type === 'unit'; }).map(function (n) { return n.id; });
+    if (!units.length) err('noUnit', null);
+    if (units.length > 1) units.slice(1).forEach(function (id) { err('manyUnits', id); });
+    if (!units.length) return { errors: errors };
+
+    var seen = Object.create(null), done = Object.create(null), queue = [units[0]];
+    seen[units[0]] = true;
+    for (var i = 0; i < queue.length; i++) at[queue[i]].forEach(function (d) {
+      if (done[d.id]) return;
+      done[d.id] = true;
+      var far = d.a === queue[i] ? d.b : d.a;
+      if (seen[far]) { err('loop', d.id); return; }
+      seen[far] = true; into[far] = d.id; kids[queue[i]].push(d.id); queue.push(far);
+      order.push({ id: d.id, from: queue[i], to: far });
+    });
+
+    Object.keys(node).forEach(function (id) {
+      var n = node[id], out = kids[id];
+      if (!seen[id]) { err('unconnected', id); return; }
+      if (n.type === 'cap') { if (at[id].length > 1) err('capPlace', id); }
+      else if (n.type === 'terminal' || n.type === 'grille') {
+        if (n.type === 'terminal' && at[id].length > 1) err('terminalPlace', id);
+        if (at[id].length > 2) err('grillePlace', id);
+        if (!num(n.q, 0) || n.q <= 0) err('terminalFlow', id);
+        if (!num(n.dp, 0)) err('terminalLoss', id);
+      } else if (!at[id].length || n.type === 'joint' && at[id].length === 1) err('deadEnd', id);
+      if (n.type === 'joint') {
+        if (at[id].length > 3) err('tooMany', id);
+        if (out.length === 2 && n.main && out.indexOf(n.main) < 0) err('badTee', id);
+      }
+      if ((n.type === 'joint' || n.type === 'grille') && out.length === 1 && n.elbow && !elbowValid(duct[out[0]].shape, n.elbow)) err('badElbow', id);
+    });
+    if (!errors.length && !sys.nodes.some(function (n) { return n.type === 'terminal' || n.type === 'grille'; })) err('noTerminal', null);
+    return { errors: errors, unit: units[0], node: node, duct: duct, order: order, kids: kids, into: into };
+  }
+
+  /* Returns { ok, errors, warnings, q, ducts: [], terminals: [], required, critical, path, margin }.
+     ducts:     { id, from, to, q, r (section state as in Calc), friction, items: [{ kind, label, zeta, dp, src, note }], loss }
+     terminals (and grilles): { id, q, dp, path: [ductId], loss, excess } — excess is the pressure to throttle against the critical path
+     With errors only the errors are returned: a network that is not a complete tree has no meaningful result. */
+  function solve(sys) {
+    var t = trace(sys), warnings = [];
+    if (t.errors.length) return { ok: false, errors: t.errors, warnings: warnings, ducts: [], terminals: [] };
+    var air = Calc.air(sys.temp), flex = sys.flexFactor == null ? FLEX_FACTOR : sys.flexFactor, flow = Object.create(null), res = Object.create(null), i;
+    for (i = t.order.length - 1; i >= 0; i--) { // from the terminals towards the unit
+      var o = t.order[i], end = t.node[o.to];
+      flow[o.id] = t.kids[o.to].reduce(function (s, id) { return s + flow[id]; }, end.type === 'terminal' || end.type === 'grille' ? end.q : 0);
+    }
+
+    var ducts = t.order.map(function (o) {
+      var d = t.duct[o.id], n = t.node[o.from], q = flow[o.id], r = section(d, q, air, flex), items = [];
+      var add = function (kind, label, zeta, pv, src, note) {
+        items.push({ kind: kind, label: label, zeta: zeta, dp: times(zeta, pv), src: src, note: note || '' });
+        if (note) warnings.push({ code: 'outsideTable', id: o.id, text: note });
+      };
+      if (q <= 0) return res[o.id] = { id: o.id, from: o.from, to: o.to, q: 0, r: r, friction: 0, items: [], loss: same(0) }; // leads only to end caps
+      if (n.type === 'joint' || n.type === 'grille') {
+        var z = own(n.zeta, d.id), tee = t.kids[o.from].length === 2, main = tee && n.main === d.id, live = !tee || t.kids[o.from].every(function (id) { return flow[id] > 0; });
+        if (n.type === 'grille') { // no source for the loss of the air that passes; the straight run of a tee is on the safe side
+          add('pass', 'Passing a duct grille', z == null ? ZETA.teeMain : same(z), r.pv, z == null ? 'typical' : 'own');
+          if (n.elbow) { var ge = elbowZeta(r, n.elbow); add('elbow', ge.label, ge.zeta, r.pv, ge.src, ge.note); }
+        } else if (tee && main && !live) { /* the branch is closed: the air runs straight on */ }
+        else if (tee) {
+          var def = main ? ZETA.teeMain : ZETA.teeBranch;
+          add(main ? 'teeMain' : 'teeBranch', def.label, z == null ? def : same(z), r.pv, z == null ? 'typical' : 'own');
+        } else if (n.elbow) {
+          var e = elbowZeta(r, n.elbow);
+          add('elbow', e.label, z == null ? e.zeta : same(z), r.pv, z == null ? e.src : 'own', z == null ? e.note : '');
+        }
+        // the branch of a tee starts at its own size; the straight run and plain joints change size here
+        if (!tee || main) {
+          var near = t.duct[t.into[o.from]], x = section(near, q, air, flex);
+          if (near.shape !== d.shape || Math.abs(x.area - r.area) > 1e-9 || d.shape === 'rect' && (near.w !== d.w || near.h !== d.h)) {
+            var zr = own(n.zetaReducer, d.id), c = sys.kind === 'supply' ? reducerZeta(x.v, r.v) : reducerZeta(r.v, x.v);
+            add('reducer', near.shape === d.shape ? 'Reducer' : 'Transition', same(zr == null ? c : zr), Math.max(x.pv, r.pv), zr == null ? 'helios' : 'own');
+          }
+        }
+      }
+      (d.devices || []).forEach(function (v) {
+        if (v.type === 'curve') {
+          var c = CURVES[v.model], out = r.v < c.v[0] || r.v > c.v[c.v.length - 1] ? 'Velocity outside the Helios chart' : '';
+          items.push({ kind: 'curve', label: v.label || c.label, zeta: null, dp: same(curveLoss(c, r.v)), src: 'helios', note: out });
+          if (out) warnings.push({ code: 'outsideTable', id: o.id, text: out });
+          return;
+        }
+        var known = ZETA[v.type], label = v.label || (known ? known.label : 'Device');
+        if (v.dp != null) items.push({ kind: v.type, label: label, zeta: null, dp: same(v.dp), src: 'own', note: '' });
+        else add(v.type, label, v.zeta != null ? same(v.zeta) : known, r.pv, v.zeta != null ? 'own' : 'typical');
+      });
+      var friction = r.R * d.length;
+      return res[o.id] = { id: o.id, from: o.from, to: o.to, q: q, r: r, friction: friction, items: items, loss: items.reduce(function (s, x) { return plus(s, x.dp); }, same(friction)) };
+    });
+
+    var sum = Object.create(null), path = Object.create(null);
+    sum[t.unit] = same(0); path[t.unit] = [];
+    ducts.forEach(function (d) { sum[d.to] = plus(sum[d.from], d.loss); path[d.to] = path[d.from].concat(d.id); });
+    var ends = ducts.filter(function (d) { var k = t.node[d.to].type; return k === 'terminal' || k === 'grille'; }).map(function (d) {
+      var n = t.node[d.to];
+      if (n.dp === 0) warnings.push({ code: 'terminalNoLoss', id: n.id, text: 'No pressure loss entered here' });
+      return { id: n.id, q: n.q, dp: n.dp, path: path[n.id], loss: plus(sum[n.id], same(n.dp)) };
+    });
+    var top = function (k) { return Math.max.apply(null, ends.map(function (e) { return e.loss[k]; })); };
+    var required = { lo: top('lo'), def: top('def'), hi: top('hi') };
+    var critical = ends.filter(function (e) { return e.loss.def === required.def; })[0];
+    ends.forEach(function (e) { e.excess = required.def - e.loss.def; });
+    var available = t.node[t.unit].available, margin = num(available, 0) ? available - required.def : null;
+    if (margin != null && margin < 0) warnings.push({ code: 'unitPressure', id: t.unit, text: 'The available pressure is below the required pressure' });
+    return { ok: true, errors: [], warnings: warnings, q: ends.reduce(function (s, e) { return s + e.q; }, 0), ducts: ducts, terminals: ends,
+      required: required, critical: critical.id, path: critical.path, margin: margin };
+  }
+
+  return { ZETA: ZETA, CURVES: CURVES, GRILLES: GRILLES, grille: grille, grilleFits: grilleFits, SOURCES: SOURCES, FLEX_FACTOR: FLEX_FACTOR, reducerZeta: reducerZeta, autoRatio: autoRatio, solve: solve };
+})();
+</script>
+<script id="sketch">
+/* ---------- System sketch: project data and geometry, no DOM. Tested by tests/sketch.test.mjs ----------
+   project = { format, version, name, active, labels: key of LABELS, systems: [system] }
+   system  = { name, kind, temp, flexFactor, available: Pa|null, vMain, vBranch (maximum velocities, m/s), size, terminal, nodes: [], ducts: [] }; size and terminal = values for new elements
+   node    = { id: 'n1', type: 'unit'|'point'|'terminal'|'grille', x, y }  drawing units, y grows downwards; the sketch is not to scale
+             terminal: tag, room, q (m3/h), dp (Pa), conn (connection diameter, mm), flow: true = only an airflow, the ducts beyond are not known yet
+             grille:   in the wall of a duct: tag, room, q, dp, model (key of Net.GRILLES)|null = own dp, size|null = automatic, side (1|-1), zeta, zetaReducer
+             point:    elbow { type, ratio, plane }, main, zeta, zetaReducer (as in Net), cap: true = closed end
+   duct    = { id: 'd1', a, b, shape, d | w, h, flex, len (m)|null = not entered yet: counted as DEFAULT_LEN, or as the height of a vertical duct, rise (vertical duct, m, + = up from a to b)|0, vmax (own maximum velocity)|null, devices } */
+var Sketch = (function () {
+  'use strict';
+  var FORMAT = 'vent-systems', VERSION = 3, MAX = 2000, DEFAULT_LEN = 1, BRANCH = 1.5; // m; drawing units for the duct to a new terminal
+  var LABELS = { none: 'None', size: 'Size, m', velocity: '+ m/s', all: '+ m³/h' };
+  var GRILLE_V = 3; // m/s through the effective area, target for the automatic grille size
+  var MESSAGES = {
+    badData: 'Damaged system data', duplicate: 'Two elements share one number', noUnit: 'Place an air unit', manyUnits: 'Only one air unit is allowed in a system',
+    badDuct: 'Duct with an invalid length', badSize: 'Duct with an invalid size (flexible ducts must be round)', badDevice: 'Device without a valid pressure loss',
+    tooMany: 'More than three ducts meet here. Move one branch a little further along', loop: 'The ducts form a loop', unconnected: 'Not connected to the air unit',
+    deadEnd: 'Open end. Choose a terminal, airflow, duct grille or end cap', terminalPlace: 'A terminal must be at the end of a duct', terminalFlow: 'No airflow entered',
+    grillePlace: 'Only two ducts can meet at a duct grille', capPlace: 'An end cap must be at the end of a duct', noTerminal: 'No airflow yet. Add a terminal, duct grille or airflow',
+    terminalLoss: 'No valid pressure loss', badTee: 'The straight run of this tee is not valid', badElbow: 'Elbow with invalid data'
+  };
+
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function num(v, lo, hi) { return typeof v === 'number' && isFinite(v) && v >= lo && v <= hi; }
+  function tidy(v) { return Math.round(v * 1e6) / 1e6; }
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function get(sys, id) { return find(id && id[0] === 'n' ? sys.nodes : sys.ducts, id); }
+  function newId(list, prefix) { return prefix + (list.reduce(function (m, x) { return Math.max(m, +x.id.slice(1)); }, 0) + 1); }
+
+  function blankSystem(name, kind) {
+    return { name: name, kind: kind || 'supply', temp: 20, flexFactor: Net.FLEX_FACTOR, available: null, vMain: Calc.PRESETS.office.main[2], vBranch: Calc.PRESETS.office.branch[2],
+      size: { shape: 'round', d: 250, w: 400, h: 200, flex: false }, terminal: { q: 200, dp: 30, conn: 160 }, nodes: [], ducts: [] };
+  }
+  function blankProject() { return { format: FORMAT, version: VERSION, name: '', active: 0, labels: 'velocity', systems: [blankSystem('Supply 1', 'supply')] }; }
+
+  /* ---------- geometry ---------- */
+  function ductsAt(sys, id) { return sys.ducts.filter(function (d) { return d.a === id || d.b === id; }); }
+  function other(d, id) { return d.a === id ? d.b : d.a; }
+  function drawn(sys, d) { var a = get(sys, d.a), b = get(sys, d.b); return Math.hypot(b.x - a.x, b.y - a.y); }
+  function length(sys, d) { return d.len != null ? d.len : d.rise ? tidy(Math.abs(d.rise)) : DEFAULT_LEN; }
+  // unit vector of a duct when leaving the given node; a vertical duct points up or down, whatever way it is drawn
+  function direction(sys, d, from) {
+    if (d.rise) return [0, 0, (d.a === from ? 1 : -1) * (d.rise > 0 ? 1 : -1)];
+    var a = get(sys, from), b = get(sys, other(d, from)), l = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    return [(b.x - a.x) / l, (b.y - a.y) / l, 0];
+  }
+  function turn(u, v) { // angle between two directions, degrees
+    return Math.round(Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]))) * 18000 / Math.PI) / 100;
+  }
+  // nearest of the eight 45-degree directions; the end lies on the snap grid counted from the start point
+  function snapEnd(from, x, y, step) {
+    var dx = x - from.x, dy = y - from.y, k = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)), ux = Math.round(Math.cos(k * Math.PI / 4)), uy = Math.round(Math.sin(k * Math.PI / 4));
+    var n = Math.round((dx * ux + dy * uy) / (ux * ux + uy * uy) / step) * step;
+    return { x: tidy(from.x + ux * n), y: tidy(from.y + uy * n), ux: ux, uy: uy };
+  }
+  function aligned(a, b) { var dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y); return dx < 1e-4 || dy < 1e-4 || Math.abs(dx - dy) < 1e-4; }
+  function project(sys, d, x, y) { // nearest point of a duct: t = 0..1 from a to b
+    var a = get(sys, d.a), b = get(sys, d.b), dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;
+    var t = l2 ? Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / l2)) : 0, px = a.x + dx * t, py = a.y + dy * t;
+    return { t: t, x: px, y: py, dist: Math.hypot(x - px, y - py), len: Math.sqrt(l2) };
+  }
+
+  // parent duct of every node reached from the start, and the ducts leading away from it
+  function orient(sys, start) {
+    var near = Object.create(null), into = Object.create(null), out = Object.create(null), done = Object.create(null), queue = [start], i;
+    sys.nodes.forEach(function (n) { near[n.id] = []; });
+    sys.ducts.forEach(function (d) { near[d.a].push(d); near[d.b].push(d); });
+    into[start] = null;
+    for (i = 0; i < queue.length; i++) {
+      out[queue[i]] = [];
+      near[queue[i]].forEach(function (d) {
+        if (done[d.id]) return;
+        done[d.id] = true;
+        var far = other(d, queue[i]);
+        out[queue[i]].push(d);
+        if (!(far in into)) { into[far] = d; queue.push(far); }
+      });
+    }
+    return { into: into, out: out, nodes: queue };
+  }
+  function unit(sys) { return sys.nodes.filter(function (n) { return n.type === 'unit'; })[0] || null; }
+  function connected(sys, a, b) { return b in orient(sys, a).into; }
+
+  /* ---------- editing; functions return the id of the new element, or { error } ---------- */
+  function addNode(sys, type, x, y, props) {
+    var n = { id: newId(sys.nodes, 'n'), type: type, x: tidy(x), y: tidy(y) };
+    Object.keys(props || {}).forEach(function (k) { n[k] = props[k]; });
+    sys.nodes.push(n);
+    return n.id;
+  }
+  function freeTag(sys, letter) { return letter + (sys.nodes.reduce(function (m, n) { var k = /^([A-Z])(\d+)$/.exec(n.tag || ''); return k && k[1] === letter ? Math.max(m, +k[2]) : m; }, 0) + 1); }
+  function addTerminal(sys, x, y, flow) {
+    var p = { tag: freeTag(sys, flow ? 'A' : 'T'), room: '', q: sys.terminal.q, dp: flow ? 0 : sys.terminal.dp, conn: sys.terminal.conn };
+    if (flow) p.flow = true;
+    return addNode(sys, 'terminal', x, y, p);
+  }
+  function endKind(n) { return n.type === 'terminal' ? (n.flow ? 'flow' : 'terminal') : n.type === 'grille' ? 'grille' : n.cap ? 'cap' : 'open'; }
+  // changes what is at a point; kind = 'open' | 'cap' | 'terminal' | 'flow' | 'grille'
+  function convert(sys, id, kind, side) {
+    var n = get(sys, id), l = ductsAt(sys, id), k = { id: id, x: n.x, y: n.y }, air = n.type === 'terminal' || n.type === 'grille';
+    if (n.type === 'unit') return { error: 'This is the air unit' };
+    if (kind === 'grille') {
+      if (!l.length) return { error: 'Duct grilles sit on a duct. Click a duct' };
+      if (l.length > 2) return { error: 'A branch starts here. Click the duct a little further along' };
+      if (l.some(function (d) { return d.flex || d.rise; })) return { error: 'Duct grilles go on rigid ducts drawn on the plan' };
+    } else if (kind !== 'open' && l.length !== 1) return { error: l.length ? 'The duct runs on here. Click an open end' : 'Draw a duct first, then click its open end' };
+    if (kind === 'open' || kind === 'cap') { k.type = 'point'; if (kind === 'cap') k.cap = true; }
+    else {
+      var flow = kind === 'flow', was = endKind(n);
+      k.type = kind === 'grille' ? 'grille' : 'terminal';
+      k.tag = air && !/^[ATG]\d+$/.test(n.tag) ? n.tag : freeTag(sys, flow ? 'A' : kind === 'grille' ? 'G' : 'T');
+      k.room = n.room || ''; k.q = air ? n.q : sys.terminal.q; k.dp = flow ? 0 : was === 'terminal' ? n.dp : sys.terminal.dp;
+      if (kind === 'grille') { k.model = l[0].shape === 'rect' ? 'SDN-V' : 'SPN-V'; k.size = null; k.side = side || n.side || 1; k.zeta = n.zeta || {}; k.zetaReducer = n.zetaReducer || {}; }
+      else { k.conn = l[0].shape === 'round' ? l[0].d : sys.terminal.conn; if (flow) k.flow = true; }
+    }
+    sys.nodes[sys.nodes.indexOf(n)] = k;
+    return id;
+  }
+  function putGrille(sys, id, t, side) { var n = split(sys, id, t); return n.error ? n : convert(sys, n, 'grille', side); }
+  // { model, size, v, dp } of a duct grille, or null for an own pressure loss or when no size fits the duct
+  function grilleData(sys, n) {
+    var g = n.model && Net.GRILLES[n.model], d = ductsAt(sys, n.id)[0], q = Calc.toM3s(n.q, 'm3/h');
+    if (!g || !d) return null;
+    if (n.size) return Net.grille(n.model, n.size, q);
+    var fit = Object.keys(g.ak).filter(function (s) { return Net.grilleFits(n.model, s, d); }).sort(function (a, b) { return g.ak[a] - g.ak[b]; });
+    var best = fit.filter(function (s) { return q / g.ak[s] <= GRILLE_V; })[0] || fit[fit.length - 1];
+    return best ? Net.grille(n.model, best, q) : null;
+  }
+  function sizeOf(s) { return s.shape === 'rect' ? { shape: 'rect', w: s.w, h: s.h, flex: false } : { shape: 'round', d: s.d, flex: !!s.flex }; }
+  function setSize(d, s) { ['shape', 'd', 'w', 'h', 'flex'].forEach(function (k) { delete d[k]; }); var z = sizeOf(s); Object.keys(z).forEach(function (k) { d[k] = z[k]; }); }
+
+  // why a duct cannot start or end at a node; dir = [ux, uy] on the sketch
+  function blocked(sys, id, dir) {
+    var n = get(sys, id), l = ductsAt(sys, id);
+    if (n.type === 'terminal' && l.length) return 'A terminal takes one duct. Start from the duct itself';
+    if (n.type === 'grille' && l.length >= 2) return 'The duct already runs on both sides of this grille. Start a little further along';
+    if (n.type === 'point' && l.length >= 3) return 'Three ducts already meet here. Start the next branch a little further along';
+    var k = Math.hypot(dir[0], dir[1]);
+    if (l.some(function (d) { var m = get(sys, other(d, id)), q = Math.hypot(m.x - n.x, m.y - n.y); return ((m.x - n.x) * dir[0] + (m.y - n.y) * dir[1]) / k / q > 0.999; })) return 'A duct already runs in this direction';
+    return '';
+  }
+  function addDuct(sys, a, b, size, rise) {
+    var na = get(sys, a), nb = get(sys, b);
+    if (a === b || na.x === nb.x && na.y === nb.y) return { error: 'The duct has no length' };
+    if (!aligned(na, nb)) return { error: 'Ducts run in 45° steps. These two points are not in line' };
+    var e = blocked(sys, a, [nb.x - na.x, nb.y - na.y]) || blocked(sys, b, [na.x - nb.x, na.y - nb.y]) || (connected(sys, a, b) ? 'This would close a loop' : '');
+    if (e) return { error: e };
+    var d = { id: newId(sys.ducts, 'd'), a: a, b: b, len: null, rise: rise || 0, vmax: null, devices: [] };
+    setSize(d, size);
+    sys.ducts.push(d);
+    delete na.cap; delete nb.cap;
+    return d.id;
+  }
+  function rekey(n, from, to) {
+    if (n.main === from) n.main = to;
+    ['zeta', 'zetaReducer'].forEach(function (k) { if (n[k] && has(n[k], from)) { n[k][to] = n[k][from]; delete n[k][from]; } });
+  }
+  function split(sys, id, t) { // the first part keeps the number and the devices
+    var d = get(sys, id), a = get(sys, d.a), b = get(sys, d.b);
+    if (d.rise) return { error: 'A vertical duct cannot be split. Branch off at its end' };
+    if (t <= 0.001 || t >= 0.999) return { error: 'Too close to the end of the duct' };
+    var n = addNode(sys, 'point', a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t), e = JSON.parse(JSON.stringify(d));
+    e.id = newId(sys.ducts, 'd'); e.a = n; e.devices = [];
+    if (d.len != null) { var whole = d.len; d.len = Math.round(whole * t * 100) / 100; e.len = tidy(whole - d.len); }
+    d.b = n;
+    rekey(b, id, e.id);
+    sys.ducts.push(e);
+    return n;
+  }
+  // cuts a duct into pieces of the given length, counted from the air unit; the rest comes last. Returns the numbers of the pieces
+  function splitEvery(sys, id, every) {
+    var d = get(sys, id), u = unit(sys);
+    if (d.rise) return { error: 'A vertical duct cannot be split. Branch off at its end' };
+    if (d.len == null) return { error: 'Enter the length of the duct first' };
+    var whole = d.len, n = Math.ceil(whole / every - 1e-6), ids = [id], i, back;
+    if (n < 2) return { error: 'The duct is not longer than ' + every + ' m' };
+    if (n > 100) return { error: 'That makes more than 100 pieces' };
+    back = !!u && orient(sys, u.id).into[d.a] === d;
+    if (drawn(sys, d) < n) stretch(sys, id, n * (Math.abs(drawn(sys, d) - Math.round(drawn(sys, d))) < 1e-6 ? 1 : Math.SQRT2)); // room for the labels
+    for (i = 1; i < n; i++) {
+      var p = split(sys, ids[i - 1], 1 / (n - i + 1)); if (p.error) return p;
+      ids.push(sys.ducts[sys.ducts.length - 1].id);
+    }
+    if (back) ids.reverse();
+    ids.forEach(function (k, i) { get(sys, k).len = i < n - 1 ? every : tidy(whole - every * (n - 1)); });
+    return ids;
+  }
+  // place on a duct for a new branch, on the snap grid counted from the start of the duct
+  function snapOn(sys, d, x, y, step) {
+    var p = project(sys, d, x, y), l = Math.round(p.t * p.len / step) * step;
+    return l > 0.001 && l < p.len - 0.001 ? l / p.len : p.t;
+  }
+  // a terminal beside a duct gets its own branch at a right angle; returns the plan, or null when no duct is suitable
+  function branchPlan(sys, x, y, step) {
+    var best = null;
+    sys.ducts.forEach(function (d) {
+      if (d.rise) return;
+      var p = project(sys, d, x, y), l = p.t * p.len;
+      if (l < 0.05 || p.len - l < 0.05 || p.dist < 0.05 || best && p.dist >= best.dist) return;
+      var a = get(sys, d.a), b = get(sys, d.b), t = snapOn(sys, d, x, y, step), ux = (b.x - a.x) / p.len, uy = (b.y - a.y) / p.len;
+      var side = (x - p.x) * -uy + (y - p.y) * ux > 0 ? 1 : -1, off = Math.abs(ux) > 0.01 && Math.abs(uy) > 0.01 ? BRANCH / 1.5 * Math.SQRT2 : BRANCH, px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t;
+      best = { duct: d.id, t: t, dist: p.dist, px: tidy(px), py: tidy(py), x: tidy(px - uy * side * off), y: tidy(py + ux * side * off) };
+    });
+    return best;
+  }
+  function branchTerminal(sys, plan, flow) {
+    var n = split(sys, plan.duct, plan.t);
+    if (n.error) return n;
+    var id = addTerminal(sys, plan.x, plan.y, flow), d = addDuct(sys, n, id, { shape: 'round', d: sys.terminal.conn });
+    if (d.error) return d;
+    get(sys, d).len = 1;
+    return id;
+  }
+  function extendTerminal(sys, id) { // a terminal at an open end gets its own round duct of 1 m, in line with the last duct
+    var n = get(sys, id), l = ductsAt(sys, id);
+    if (l.length !== 1) return { error: 'This goes to open ends. Click beside a duct to add a branch' };
+    var m = get(sys, other(l[0], id)), k = BRANCH / Math.max(Math.abs(n.x - m.x), Math.abs(n.y - m.y));
+    var to = addTerminal(sys, n.x + (n.x - m.x) * k, n.y + (n.y - m.y) * k), d = addDuct(sys, id, to, { shape: 'round', d: sys.terminal.conn });
+    if (d.error) return d;
+    get(sys, d).len = 1;
+    return to;
+  }
+
+  // everything beyond a duct moves along, so the angles stay as drawn
+  function shift(sys, id, dx, dy) {
+    var d = get(sys, id), u = unit(sys), root = u && (d.a === u.id || connected(sys, u.id, d.a)) ? u.id : d.a, o = orient(sys, root), far = o.into[d.b] === d ? d.b : d.a;
+    var inside = Object.create(null), list = [far];
+    for (var i = 0; i < list.length; i++) { inside[list[i]] = 1; (o.out[list[i]] || []).forEach(function (e) { var k = other(e, list[i]); if (!inside[k] && e !== d) list.push(k); }); }
+    sys.nodes.forEach(function (n) { if (inside[n.id]) { n.x = tidy(n.x + dx); n.y = tidy(n.y + dy); } });
+  }
+  function stretch(sys, id, len) { // new drawn length
+    var d = get(sys, id), u = unit(sys), root = u && connected(sys, u.id, d.a) ? u.id : d.a, far = orient(sys, root).into[d.b] === d ? d.b : d.a;
+    var n = get(sys, far), m = get(sys, other(d, far)), l = drawn(sys, d), k = (len - l) / l;
+    shift(sys, id, (n.x - m.x) * k, (n.y - m.y) * k);
+  }
+  // dragging: the unit or a loose part moves freely; any other point only changes the length of the duct leading to it
+  function drag(sys, id, x, y, step) {
+    var n = get(sys, id), u = unit(sys), root = u && connected(sys, u.id, id) ? u.id : null, l = ductsAt(sys, id), g = function (v) { return Math.round(v / step) * step; };
+    if (n.type === 'grille' && l.length === 2 && !l[0].rise && !l[1].rise && turn(direction(sys, l[0], id), direction(sys, l[1], id)) > 179.9) { // slides along its duct
+      var e0 = get(sys, other(l[0], id)), e1 = get(sys, other(l[1], id)), all = Math.hypot(e1.x - e0.x, e1.y - e0.y), vx = (e1.x - e0.x) / all, vy = (e1.y - e0.y) / all;
+      var s = Math.max(0.1, Math.min(all - 0.1, Math.round(((x - e0.x) * vx + (y - e0.y) * vy) / step) * step));
+      if (all > 0.25) { n.x = tidy(e0.x + vx * s); n.y = tidy(e0.y + vy * s); }
+      return;
+    }
+    if (!root || root === id) {
+      var dx = tidy(g(x) - n.x), dy = tidy(g(y) - n.y), part = orient(sys, id).into;
+      sys.nodes.forEach(function (m) { if (m.id in part) { m.x = tidy(m.x + dx); m.y = tidy(m.y + dy); } });
+      return;
+    }
+    var d = orient(sys, root).into[id], m = get(sys, other(d, id)), len = drawn(sys, d), ux = (n.x - m.x) / len, uy = (n.y - m.y) / len, k = Math.abs(ux) > 0.01 && Math.abs(uy) > 0.01 ? Math.SQRT2 : 1;
+    var to = Math.max(step, g(((x - m.x) * ux + (y - m.y) * uy) / k) ) * k;
+    if (l.length && Math.abs(to - len) > 1e-6) stretch(sys, d.id, to);
+  }
+
+  function sameSize(p, q) { return p.shape === q.shape && !p.flex === !q.flex && (p.shape === 'round' ? p.d === q.d : p.w === q.w && p.h === q.h); }
+  // a point left in the middle of a straight run is removed, a point without ducts too
+  function clean(sys, ids) {
+    ids.forEach(function (id) {
+      var n = get(sys, id); if (!n || n.type !== 'point') return;
+      var l = ductsAt(sys, id);
+      if (!l.length) { sys.nodes.splice(sys.nodes.indexOf(n), 1); return; }
+      if (l.length !== 2 || l[0].rise || l[1].rise || !sameSize(l[0], l[1]) || turn(direction(sys, l[0], id), direction(sys, l[1], id)) < 179.9) return;
+      var p = l[0], q = l[1], far = other(q, id);
+      if (p.len != null || q.len != null) p.len = tidy(length(sys, p) + length(sys, q));
+      if (p.a === id) p.a = far; else p.b = far;
+      p.devices = p.devices.concat(q.devices); if (p.vmax == null) p.vmax = q.vmax;
+      rekey(get(sys, far), q.id, p.id);
+      sys.ducts.splice(sys.ducts.indexOf(q), 1); sys.nodes.splice(sys.nodes.indexOf(n), 1);
+    });
+  }
+  function remove(sys, ids) {
+    var gone = Object.create(null), touched = [];
+    ids = ids.filter(function (id) { // a grille leaves its duct behind
+      if (id[0] !== 'n' || !get(sys, id) || get(sys, id).type !== 'grille' || !ductsAt(sys, id).length) return true;
+      convert(sys, id, 'open'); touched.push(id); return false;
+    });
+    ids.forEach(function (id) { gone[id] = 1; });
+    // a selected point between two pieces of one straight run only joins them; otherwise its ducts go too
+    var before = sys.nodes.length;
+    ids.forEach(function (id) { if (id[0] === 'n' && get(sys, id) && get(sys, id).type === 'point' && ductsAt(sys, id).length === 2) clean(sys, [id]); });
+    if (ids.length === 1 && sys.nodes.length < before) return;
+    sys.ducts = sys.ducts.filter(function (d) {
+      if (!gone[d.id] && !gone[d.a] && !gone[d.b]) return true;
+      touched.push(d.a, d.b); return false;
+    });
+    sys.nodes = sys.nodes.filter(function (n) { return !gone[n.id]; });
+    sys.nodes.forEach(function (n) { ['zeta', 'zetaReducer'].forEach(function (k) { if (n[k]) Object.keys(n[k]).forEach(function (d) { if (!get(sys, d)) delete n[k][d]; }); }); if (n.main && !get(sys, n.main)) n.main = null; });
+    clean(sys, touched);
+  }
+
+  /* ---------- calculation ---------- */
+  // what the sketch shows at a point: { kind: 'end'|'plain'|'elbow'|'tee'|'cross', angle, plane, into, out, main }
+  function fitting(sys, id, o) {
+    var into = o.into[id], out = o.out[id] || [], n = get(sys, id), res = { kind: 'end', into: into, out: out };
+    if (!into || !out.length) return res;
+    var u = direction(sys, into, other(into, id)), angles = out.map(function (d) { return turn(u, direction(sys, d, id)); });
+    if (out.length === 1) {
+      res.angle = angles[0]; res.kind = res.angle > 0.5 ? 'elbow' : 'plain';
+      res.plane = into.rise || out[0].rise ? 'H' : 'W';
+    } else {
+      res.kind = out.length === 2 ? 'tee' : 'cross'; res.angles = angles;
+      var auto = out.filter(function (_, i) { return angles[i] < 0.5; })[0];
+      res.auto = auto ? auto.id : null;
+      res.main = n.main === '' ? null : n.main && out.some(function (d) { return d.id === n.main; }) ? n.main : res.auto; // '' = forced T end
+    }
+    return res;
+  }
+  function toNet(sys) {
+    var u = unit(sys), o = u ? orient(sys, u.id) : { into: {}, out: {} };
+    return { kind: sys.kind, temp: sys.temp, flexFactor: sys.flexFactor,
+      nodes: sys.nodes.map(function (n) {
+        if (n.type === 'unit') return { id: n.id, type: 'unit', available: sys.available };
+        if (n.type === 'terminal') return { id: n.id, type: 'terminal', q: Calc.toM3s(n.q, 'm3/h'), dp: n.dp };
+        if (n.cap && ductsAt(sys, n.id).length === 1) return { id: n.id, type: 'cap' };
+        var f = fitting(sys, n.id, o), r = { id: n.id, type: 'joint', zeta: n.zeta, zetaReducer: n.zetaReducer };
+        if (n.type === 'grille') { var g = grilleData(sys, n); r.type = 'grille'; r.q = Calc.toM3s(n.q, 'm3/h'); r.dp = g ? g.dp : n.dp; }
+        if (f.kind === 'elbow') {
+          var e = n.elbow || {}, T = Calc.ELBOWS[f.out[0].shape], def = e.type && has(T, e.type) ? T[e.type] : null;
+          if (def && def.only90 && Math.abs(f.angle - 90) > 0.5) def = null; // the chosen type does not exist for this duct or angle
+          r.elbow = { angle: def && def.only90 ? 90 : f.angle, type: def ? e.type : 'auto', ratio: e.ratio || 1, plane: e.plane || f.plane };
+        } else if (f.kind === 'tee') r.main = f.main;
+        return r;
+      }),
+      ducts: sys.ducts.map(function (d) { return { id: d.id, a: d.a, b: d.b, length: length(sys, d), shape: d.shape, d: d.d, w: d.w, h: d.h, flex: d.flex, devices: d.devices }; }) };
+  }
+  function solve(sys) {
+    var net = toNet(sys), r = Net.solve(net);
+    if (!r.ok && r.errors.every(function (e) { return e.code === 'deadEnd'; })) { // airflows and velocities are already useful while drawing: open ends count as closed
+      var open = r.errors.map(function (e) { return e.id; }), part = Net.solve({ kind: net.kind, temp: net.temp, flexFactor: net.flexFactor, ducts: net.ducts,
+        nodes: net.nodes.map(function (n) { return open.indexOf(n.id) < 0 ? n : { id: n.id, type: 'cap' }; }) });
+      if (part.ok) { r.ducts = part.ducts; r.partial = true; }
+    }
+    if (!sys.nodes.length) { r.errors = []; r.empty = true; return r; }
+    // a part without an air unit is one problem, not one per element
+    var u = unit(sys), loose = u ? r.errors.filter(function (e) { return e.code === 'unconnected'; }).map(function (e) { return e.id; }) : [], seen = Object.create(null);
+    r.errors = r.errors.filter(function (e) {
+      if (loose.indexOf(e.id) < 0) return true;
+      if (e.code !== 'unconnected' || seen[e.id]) return false;
+      orient(sys, e.id).nodes.forEach(function (id) { seen[id] = 1; });
+      return true;
+    });
+    r.errors.forEach(function (e) { e.text = MESSAGES[e.code]; });
+    var ends = Object.create(null), fast = [], i;
+    for (i = r.ducts.length - 1; i >= 0; i--) { // a branch leads to one terminal or grille; a bare airflow stands for a part still to be drawn
+      var y = r.ducts[i], m = get(sys, y.to), e = get(sys, y.id);
+      ends[y.to] = (ends[y.to] || 0) + (m.type === 'grille' ? 1 : m.type === 'terminal' ? (m.flow ? 2 : 1) : 0);
+      ends[y.from] = (ends[y.from] || 0) + ends[y.to];
+      y.role = ends[y.to] > 1 ? 'main' : 'branch'; y.vmax = e.vmax != null ? e.vmax : y.role === 'main' ? sys.vMain : sys.vBranch; y.fast = y.r.v > y.vmax + 0.005;
+    }
+    sys.nodes.forEach(function (n) {
+      var d = n.type === 'grille' && ductsAt(sys, n.id)[0]; if (!d || !n.model) return;
+      if (!grilleData(sys, n)) r.warnings.push({ code: 'grilleFit', id: n.id, text: 'No size of this grille fits the duct. The entered pressure loss is used' });
+      else if (n.size && !Net.grilleFits(n.model, n.size, d)) r.warnings.push({ code: 'grilleFit', id: n.id, text: 'This grille does not fit the duct, according to the data sheet' });
+    });
+    r.ducts.forEach(function (x, i) {
+      x.no = i + 1;
+      if (get(sys, x.id).len == null && !get(sys, x.id).rise) r.warnings.push({ code: 'length', id: x.id, text: 'Length not entered, counted as ' + DEFAULT_LEN + ' m' });
+      if (x.fast) { var z = get(sys, x.id); fast.push({ code: 'velocity', id: x.id, text: 'Duct ' + x.no + ' (' + (z.shape === 'rect' ? z.w + '×' + z.h : 'Ø' + z.d) + '): ' + x.r.v.toFixed(1) + ' m/s, maximum ' + tidy(x.vmax) + ' m/s' }); }
+      var d = get(sys, x.id), a = get(sys, x.from), b = get(sys, x.to);
+      if (b.type === 'terminal' && !b.flow && d.shape === 'round' && b.conn && b.conn !== d.d) r.warnings.push({ code: 'connection', id: b.id, text: 'Connection Ø' + b.conn + ' differs from the duct Ø' + d.d + '. The adapter is not counted' });
+      if (a.type === 'point' && b.type === 'point' && ductsAt(sys, a.id).length === 3 && ductsAt(sys, b.id).length === 3 && length(sys, d) < 2 * x.r.dh / 1000)
+        r.warnings.push({ code: 'closeTees', id: d.id, text: 'Two tees are very close together. Their losses are less certain' });
+    });
+    r.warnings = fast.concat(r.warnings);
+    return r;
+  }
+
+  /* ---------- files: only known fields with valid values are taken over ---------- */
+  function text(v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').slice(0, n) : ''; }
+  function readSize(o, def) {
+    o = o || {};
+    var s = { shape: o.shape === 'rect' ? 'rect' : 'round', flex: o.flex === true && o.shape !== 'rect' };
+    ['d', 'w', 'h'].forEach(function (k) { s[k] = num(o[k], 20, 5000) ? o[k] : def[k]; });
+    return s;
+  }
+  function readMap(o) { var r = {}; if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (/^d\d{1,6}$/.test(k) && num(o[k], -10, 100)) r[k] = o[k]; }); return r; }
+  function readDevice(v) {
+    if (!v || typeof v !== 'object') return null;
+    var r = { type: has(Net.ZETA, v.type) || v.type === 'curve' ? v.type : 'device', label: text(v.label, 60) };
+    if (r.type === 'curve') { if (!has(Net.CURVES, v.model)) return null; r.model = v.model; }
+    else if (num(v.dp, 0, 10000)) r.dp = v.dp;
+    else if (num(v.zeta, 0, 1000)) r.zeta = v.zeta;
+    else if (r.type === 'device') return null;
+    return r;
+  }
+  function readSystem(o, i, version) {
+    if (!o || !Array.isArray(o.nodes) || !Array.isArray(o.ducts) || o.nodes.length > MAX || o.ducts.length > MAX) return null;
+    var s = blankSystem(text(o.name, 60) || 'System ' + (i + 1), o.kind === 'extract' ? 'extract' : 'supply'), ids = Object.create(null), ok = true;
+    if (num(o.temp, -40, 90)) s.temp = o.temp;
+    if (num(o.flexFactor, 1, 50)) s.flexFactor = o.flexFactor;
+    if (num(o.available, 0, 10000)) s.available = o.available;
+    if (num(o.vMain, 0.1, 50)) s.vMain = o.vMain;
+    if (num(o.vBranch, 0.1, 50)) s.vBranch = o.vBranch;
+    s.size = readSize(o.size, s.size);
+    var t = o.terminal || {};
+    if (num(t.q, 0, 500000)) s.terminal.q = t.q; if (num(t.dp, 0, 10000)) s.terminal.dp = t.dp; if (num(t.conn, 20, 5000)) s.terminal.conn = t.conn;
+    o.nodes.forEach(function (n) {
+      if (!n || !/^n\d{1,6}$/.test(n.id) || ids[n.id] || !num(n.x, -1e5, 1e5) || !num(n.y, -1e5, 1e5) || ['unit', 'point', 'terminal', 'grille'].indexOf(n.type) < 0) { ok = false; return; }
+      ids[n.id] = 1;
+      var r = { id: n.id, type: n.type, x: n.x, y: n.y };
+      if (n.type === 'terminal' || n.type === 'grille') { r.tag = text(n.tag, 30); r.room = text(n.room, 60); r.q = num(n.q, 0, 500000) ? n.q : 0; r.dp = num(n.dp, 0, 10000) ? n.dp : 0; }
+      if (n.type === 'terminal') { r.conn = num(n.conn, 20, 5000) ? n.conn : 160; if (n.flow === true) r.flow = true; }
+      if (n.type === 'grille') {
+        r.model = has(Net.GRILLES, n.model) ? n.model : null; r.size = r.model && has(Net.GRILLES[r.model].ak, n.size) ? n.size : null; r.side = n.side === -1 ? -1 : 1;
+        r.zeta = readMap(n.zeta); r.zetaReducer = readMap(n.zetaReducer);
+      }
+      if (n.type === 'point') {
+        var e = n.elbow || {};
+        if (typeof e.type === 'string' && (has(Calc.ELBOWS.round, e.type) || has(Calc.ELBOWS.rect, e.type)) || e.plane === 'W' || e.plane === 'H')
+          r.elbow = { type: has(Calc.ELBOWS.round, e.type) || has(Calc.ELBOWS.rect, e.type) ? e.type : 'auto', ratio: num(e.ratio, 0.1, 10) ? e.ratio : 1, plane: e.plane === 'W' || e.plane === 'H' ? e.plane : null };
+        r.main = n.main === '' || /^d\d{1,6}$/.test(n.main) ? n.main : null; r.zeta = readMap(n.zeta); r.zetaReducer = readMap(n.zetaReducer);
+        if (n.cap === true) r.cap = true;
+      }
+      s.nodes.push(r);
+    });
+    o.ducts.forEach(function (d) {
+      if (!d || !/^d\d{1,6}$/.test(d.id) || ids[d.id] || !ids[d.a] || !ids[d.b] || d.a === d.b || d.a[0] !== 'n' || d.b[0] !== 'n') { ok = false; return; }
+      ids[d.id] = 1;
+      var r = { id: d.id, a: d.a, b: d.b, len: num(d.len, 0, 10000) ? d.len : null, rise: num(d.rise, -1000, 1000) ? d.rise : 0, vmax: num(d.vmax, 0.1, 50) ? d.vmax : null, devices: (Array.isArray(d.devices) ? d.devices : []).map(readDevice).filter(Boolean) };
+      if (!num(d.shape === 'rect' ? Math.min(d.w, d.h) : d.d, 20, 5000)) ok = false;
+      setSize(r, readSize(d, s.size));
+      s.ducts.push(r);
+    });
+    if (ok && version < 3) s.ducts.forEach(function (d) { if (d.len == null && !d.rise) d.len = Math.round(drawn(s, d) * 100) / 100; }); // older sketches were to scale
+    return ok ? s : null;
+  }
+  function parse(json) { // returns { project } or { error }
+    var o;
+    try { o = JSON.parse(json); } catch (e) { return { error: 'This is not a valid project file.' }; }
+    if (!o || o.format !== FORMAT || !Array.isArray(o.systems) || !o.systems.length) return { error: 'This is not a Vent Calculator project file.' };
+    if (!(o.version <= VERSION)) return { error: 'The file comes from a newer version of Vent Calculator.' };
+    var list = o.systems.slice(0, 50).map(function (s, i) { return readSystem(s, i, +o.version || 1); });
+    if (list.some(function (s) { return !s; })) return { error: 'The project file is damaged.' };
+    return { project: { format: FORMAT, version: VERSION, name: text(o.name, 100), active: num(o.active, 0, list.length - 1) && o.active % 1 === 0 ? o.active : 0, labels: has(LABELS, o.labels) ? o.labels : 'velocity', systems: list } };
+  }
+
+  return { MESSAGES: MESSAGES, LABELS: LABELS, convert: convert, putGrille: putGrille, grilleData: grilleData, endKind: endKind, blankSystem: blankSystem, blankProject: blankProject, get: get, ductsAt: ductsAt, other: other, drawn: drawn, length: length, unit: unit, orient: orient, connected: connected,
+    snapEnd: snapEnd, project: project, snapOn: snapOn, blocked: blocked, addNode: addNode, addTerminal: addTerminal, addDuct: addDuct, setSize: setSize, split: split, splitEvery: splitEvery, extendTerminal: extendTerminal, branchPlan: branchPlan, branchTerminal: branchTerminal,
+    stretch: stretch, drag: drag, remove: remove, fitting: fitting, toNet: toNet, solve: solve, parse: parse };
 })();
 </script>
 <script id="export-xlsx">
@@ -639,7 +1410,7 @@ var Pdf = (function () {
     if (!has(['m3/h', 'l/s', 'm3/s'], s.flowUnit)) return defaults();
     if (s.preset !== 'custom' && !Calc.PRESETS.hasOwnProperty(s.preset)) s.preset = 'office';
     if (!has(['main', 'branch'], s.duty)) s.duty = 'main';
-    if (!has(['all', 'round', 'rect'], s.tab)) s.tab = 'all';
+    if (!has(['all', 'round', 'rect', 'system'], s.tab)) s.tab = 'all';
     if (!has(['both', 'round', 'rect'], s.incl)) s.incl = 'both';
     if (!has([0.25, 0.5, 1, 1.5], s.tol)) s.tol = 0.5;
     ['d', 'w', 'h'].forEach(function (k) {
@@ -976,6 +1747,637 @@ var Pdf = (function () {
 
   $('preset').innerHTML = Object.keys(Calc.PRESETS).map(function (k) { return '<option value="' + k + '">' + Calc.PRESETS[k].label + '</option>'; }).join('') + '<option value="custom">Custom</option>';
   sizeSets(); elbowTable('round'); elbowTable('rect'); fill(); render();
+})();
+</script>
+<script id="system-ui">
+/* ---------- System tab: drawing, properties, tables, project files. Data and geometry live in Sketch ---------- */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, esc = Xlsx.esc, KEY = 'vent-systems-v1', DEPTH = 100;
+  var P = null, sel = [], tool = 'select', draw = null, typed = '', cursor = null, table = 'ducts', res = null, past = [], future = [], V = { x: 0, y: 0, z: 40 }, views = [], W = 0, H = 0, F = [], toast = '', toastT = 0, rise = 3, every = 1;
+  var svg = $('sk'), saved = true;
+
+  try { P = Sketch.parse(localStorage.getItem(KEY) || '').project; } catch (e) { /* storage blocked */ }
+  if (!P) P = Sketch.blankProject();
+  function sys() { return P.systems[P.active]; }
+  function get(id) { return Sketch.get(sys(), id); }
+  function step() { return +$('sysSnap').value; }
+  function fx(v, n) { return v.toFixed(n); }
+  function trim(v, n) { return String(+v.toFixed(n)); }
+  function parse(t) { t = String(t).replace(/[\s\u00a0]/g, '').replace(',', '.'); return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN; }
+  function air(n) { return n.type === 'terminal' || n.type === 'grille'; } // where air leaves or enters
+  function sizeText(d) { return d.shape === 'rect' ? d.w + '×' + d.h : 'Ø' + d.d; }
+
+  /* ---------- history: every change goes through commit(); a returned { error } cancels it ---------- */
+  function store() { try { localStorage.setItem(KEY, JSON.stringify(P)); saved = true; } catch (e) { saved = false; } }
+  function push(before) { past.push(before); if (past.length > DEPTH) past.shift(); future = []; store(); }
+  function commit(fn) {
+    var before = JSON.stringify(P), r = fn();
+    if (r && r.error) { P = JSON.parse(before); say(r.error); render(); return null; }
+    if (JSON.stringify(P) !== before) push(before);
+    render();
+    return r === undefined ? true : r;
+  }
+  function travel(from, to) {
+    if (!from.length) return;
+    to.push(JSON.stringify(P)); P = JSON.parse(from.pop()); draw = null; typed = ''; store(); render();
+  }
+  function say(t) { toast = t; clearTimeout(toastT); toastT = setTimeout(function () { toast = ''; hint(); }, 4500); hint(); }
+
+  /* ---------- view ---------- */
+  function toWorld(px, py) { return { x: (px - V.x) / V.z, y: (py - V.y) / V.z }; }
+  function fit() {
+    var n = sys().nodes;
+    if (!W) return;
+    if (!n.length) { V = { x: W / 2, y: H / 2, z: 40 }; return; }
+    var xs = n.map(function (a) { return a.x; }), ys = n.map(function (a) { return a.y; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var z = Math.max(4, Math.min(60, (W - 140) / Math.max(0.1, x1 - x0), (H - 140) / Math.max(0.1, y1 - y0)));
+    V = { x: W / 2 - (x0 + x1) / 2 * z, y: H / 2 - (y0 + y1) / 2 * z, z: z };
+  }
+  function zoom(k, px, py) {
+    var z = Math.max(4, Math.min(160, V.z * k)), w = toWorld(px, py);
+    V = { x: px - w.x * z, y: py - w.y * z, z: z };
+    later();
+  }
+  var queued = false;
+  function later() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; paint(); }); } }
+
+  /* ---------- drawing ---------- */
+  // not to scale: a larger duct is only drawn somewhat wider
+  function wide(d) { return (5 + 13 * Math.min(1, (d.shape === 'rect' ? d.w : d.d) / 1000)) * Math.max(0.5, Math.min(1.8, V.z / 40)); }
+  function line(a, b, w, c, more) { return '<line x1="' + fx(a.x * V.z, 1) + '" y1="' + fx(a.y * V.z, 1) + '" x2="' + fx(b.x * V.z, 1) + '" y2="' + fx(b.y * V.z, 1) + '" stroke="' + c + '" stroke-width="' + fx(w, 1) + '" stroke-linecap="round"' + (more || '') + '/>'; }
+  function terminalMark(x, y, c, bg) { return '<g transform="translate(' + fx(x * V.z, 1) + ' ' + fx(y * V.z, 1) + ') scale(' + Math.max(0.45, Math.min(1, V.z / 22)).toFixed(2) + ')" stroke="' + c + '" stroke-width="1.8" fill="' + bg + '"><rect x="-9" y="-9" width="18" height="18"/><path d="M-9-9L9 9M9-9L-9 9"/></g>'; }
+  function flowMark(x, y, c, bg, ang) { return '<g transform="translate(' + fx(x * V.z, 1) + ' ' + fx(y * V.z, 1) + ') scale(' + Math.max(0.45, Math.min(1, V.z / 22)).toFixed(2) + ')" stroke="' + c + '" stroke-width="1.8" fill="' + bg + '"><circle r="10"/><path d="M-5.500 0H5M1.500-3.500L5 0 1.500 3.500" fill="none" transform="rotate(' + fx(ang || 0, 1) + ')"/></g>'; }
+  function capMark(x, y, c, w, ang) { return '<path d="M0 ' + fx(-w / 2 - 4, 1) + 'V' + fx(w / 2 + 4, 1) + '" stroke="' + c + '" stroke-width="4.5" transform="translate(' + fx(x * V.z, 1) + ' ' + fx(y * V.z, 1) + ') rotate(' + fx(ang, 1) + ')"/>'; }
+  // the grille lies on one side of the duct; arrows show the air leaving or entering
+  function grilleMark(x, y, c, bg, w, ang, side, long, extract) {
+    var l = Math.max(18, long * V.z), h = Math.max(6, Math.min(11, 0.18 * V.z)), bars = '', i, k = Math.max(3, Math.round(l / 7));
+    for (i = 1; i < k; i++) bars += 'M' + fx(-l / 2 + i * l / k, 1) + ' 0v' + fx(h, 1);
+    var a = extract ? 'M0 13V3M-3 6L0 3 3 6' : 'M0 3V13M-3 10L0 13 3 10';
+    return '<g transform="translate(' + fx(x * V.z, 1) + ' ' + fx(y * V.z, 1) + ') rotate(' + fx(ang, 1) + ') scale(1 ' + side + ') translate(0 ' + fx(w / 2 - 1, 1) + ')" stroke="' + c + '" fill="none"><rect x="' + fx(-l / 2, 1) + '" width="' + fx(l, 1) + '" height="' + fx(h, 1) + '" fill="' + bg + '" stroke-width="1.8"/><path d="' + bars + '" stroke-width="1.2"/><path d="' + a + '" stroke-width="1.6" transform="translate(0 ' + fx(h, 1) + ')"/></g>';
+  }
+  function angleOf(s, d) { var a = get(d.a), b = get(d.b); return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; }
+  // lines of the duct label: as much as fits next to each other, the rest goes to the next line
+  function ductLabel(d, r, L, mode) {
+    var fast = r && r.fast, parts = [], lines = [];
+    if (mode !== 'none') parts.push(sizeText(d), d.rise ? trim(Math.abs(d.rise), 2) + ' m' : d.len == null ? '? m' : trim(d.len, 2) + ' m');
+    if (r && (mode === 'velocity' || mode === 'all' || fast)) parts.push(r.q > 0 ? fx(r.r.v, 1) + ' m/s' : 'closed');
+    if (r && mode === 'all' && r.q > 0) parts.push(fx(r.q * 3600, 0) + ' m³/h');
+    if (d.rise) return [parts.join(' · ')];
+    if (L < 32) return [];
+    parts.forEach(function (p) { var k = lines.length - 1; if (k >= 0 && (lines[k] + ' · ' + p).length * 5.9 + 6 < L) lines[k] += ' · ' + p; else lines.push(p); });
+    return lines;
+  }
+  function paint() {
+    if (!W) return;
+    var s = sys(), by = {}, bad = {}, warn = {}, crit = {}, back = '', body = '', marks = '', labels = '', g = V.z >= 14 ? 1 : 5, acc = '#1657c4', u = Sketch.unit(s), o = u && Sketch.orient(s, u.id);
+    var fill = s.kind === 'supply' ? '#dbe8fb' : '#f8ead2', gp = g * V.z;
+    res.ducts.forEach(function (d) { by[d.id] = d; });
+    res.errors.forEach(function (e) { if (e.id) bad[e.id] = e.code; }); res.warnings.forEach(function (e) { warn[e.id] = 1; });
+    (res.path || []).forEach(function (id) { crit[id] = 1; });
+    s.ducts.forEach(function (d) {
+      var a = get(d.a), b = get(d.b), w = d.rise ? 7 : wide(d), on = sel.indexOf(d.id) >= 0, c = on ? acc : bad[d.id] || by[d.id] && by[d.id].fast ? '#c62828' : crit[d.id] ? '#14202e' : '#8496a9';
+      back += line(a, b, w + (on || crit[d.id] ? 5 : 2.4), c);
+      body += line(a, b, w, by[d.id] && by[d.id].fast ? '#fbdcdc' : d.rise ? '#fff' : fill) + (d.flex ? line(a, b, w, '#7d8ea0', ' style="stroke-linecap:butt;stroke-dasharray:2 5"') : '');
+      var mx = (a.x + b.x) / 2 * V.z, my = (a.y + b.y) / 2 * V.z, L = Sketch.drawn(s, d) * V.z, ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI, r = by[d.id];
+      var t = ang > 90.01 ? ang - 180 : ang < -89.99 ? ang + 180 : ang, out = o && o.into[d.b] === d ? 1 : o && o.into[d.a] === d ? -1 : 0;
+      if (s.kind === 'extract') out = -out;
+      if (d.rise) marks += '<g transform="translate(' + fx(mx, 1) + ' ' + fx(my, 1) + ')"><circle r="8" fill="#fff" stroke="' + c + '" stroke-width="1.8"/><path d="M0 4.5V-4M-3-1L0-4 3-1" fill="none" stroke="' + c + '" stroke-width="1.6"' + ((o && o.into[d.a] === d ? -d.rise : d.rise) < 0 ? ' transform="rotate(180)"' : '') + '/></g>';
+      else if (out && L > 34) marks += '<path d="M-4-4L3 0-4 4" fill="none" stroke="#3d5166" stroke-width="1.6" transform="translate(' + fx(mx, 1) + ' ' + fx(my, 1) + ') rotate(' + fx(out > 0 ? ang : ang + 180, 1) + ')"/>';
+      if (d.devices.length && L > 20) marks += '<g transform="translate(' + fx(a.x * V.z + (b.x - a.x) * V.z * 0.28, 1) + ' ' + fx(a.y * V.z + (b.y - a.y) * V.z * 0.28, 1) + ') rotate(' + fx(ang, 1) + ')"><rect x="-6" y="' + fx(-w / 2 - 3, 1) + '" width="12" height="' + fx(w + 6, 1) + '" fill="#fff" stroke="#3d5166" stroke-width="1.6"/><path d="M-6 ' + fx(w / 2 + 3, 1) + 'L6 ' + fx(-w / 2 - 3, 1) + '" stroke="#3d5166" stroke-width="1.4"/></g>';
+      var near = [a, b].map(function (n) { // side of a grille at either end: 1 = below the label line, -1 = above
+        if (n.type !== 'grille') return 0;
+        var k = (angleOf(s, Sketch.ductsAt(s, n.id)[0]) - t) * Math.PI / 180, c = Math.cos(k) * n.side;
+        return Math.abs(c) > 0.5 ? (c > 0 ? 1 : -1) : 0;
+      }), text = ductLabel(d, r, L, P.labels), top = -(d.rise ? 9 : w / 2) - 5, low = w / 2 + 14, rows;
+      if (near.indexOf(1) >= 0 && near.indexOf(-1) < 0) rows = text.map(function (_, i) { return top - 13 * (text.length - 1 - i); }); // all on the side without a grille
+      else if (near.indexOf(-1) >= 0 && near.indexOf(1) < 0) rows = text.map(function (_, i) { return low + 13 * i; });
+      else rows = text.map(function (_, i) { return i ? low + 13 * (i - 1) : top; });
+      text.forEach(function (tx, i) {
+        if (tx) labels += '<text' + (r && r.fast ? ' class="fast"' : '') + ' text-anchor="middle" transform="translate(' + fx(mx, 1) + ' ' + fx(my, 1) + ') rotate(' + fx(t, 1) + ')" y="' + fx(rows[i], 1) + '">' + tx + '</text>';
+      });
+    });
+    s.nodes.forEach(function (n) {
+      var x = n.x * V.z, y = n.y * V.z, on = sel.indexOf(n.id) >= 0, c = on ? acc : bad[n.id] && bad[n.id] !== 'deadEnd' ? '#c62828' : '#14202e';
+      if (n.type === 'unit') marks += '<g transform="translate(' + fx(x, 1) + ' ' + fx(y, 1) + ')" stroke="' + c + '" stroke-width="2" fill="#fff"><rect x="-21" y="-15" width="42" height="30" rx="3"/><circle r="8.5"/><path d="M-4.500-7L8.500 0-4.500 7z" fill="' + c + '" stroke="none"/></g>';
+      else if (n.type === 'grille') {
+        var gd = Sketch.ductsAt(s, n.id)[0], ga = gd ? angleOf(s, gd) : 0, gw = gd ? wide(gd) : 10, px = -Math.sin(ga * Math.PI / 180) * n.side, py = Math.cos(ga * Math.PI / 180) * n.side, off = gw / 2 + 28;
+        marks += grilleMark(n.x, n.y, c, on ? '#e8f0fd' : '#fff', gw, ga, n.side, 0.5, s.kind === 'extract');
+        if (V.z >= 12) {
+          var anchor = px > 0.3 ? 'start' : px < -0.3 ? 'end' : 'middle', lx = fx(x + px * off, 1), ly = y + py * off + (py > 0.3 ? 9 : py < -0.3 ? -13 : -2);
+          labels += '<text text-anchor="' + anchor + '" x="' + lx + '" y="' + fx(ly, 1) + '">' + esc(n.tag) + '</text><text class="s" text-anchor="' + anchor + '" x="' + lx + '" y="' + fx(ly + 13, 1) + '">' + trim(n.q, 0) + ' m³/h</text>';
+        }
+      } else if (n.type === 'point' && n.cap && Sketch.ductsAt(s, n.id).length === 1) { var cd = Sketch.ductsAt(s, n.id)[0]; marks += capMark(n.x, n.y, c, cd.rise ? 7 : wide(cd), angleOf(s, cd)); }
+      else if (n.type === 'terminal') {
+        var q = trim(n.q, 0) + ' m³/h', dd = Sketch.ductsAt(s, n.id)[0], below = dd && get(Sketch.other(dd, n.id)).y > n.y + 0.01 ? -29 : 24; // the label stays clear of the duct
+        marks += n.flow ? flowMark(n.x, n.y, c, on ? '#e8f0fd' : '#fff', dd ? angleOf(s, dd) + (dd.b === n.id ? 0 : 180) + (s.kind === 'extract' ? 180 : 0) : 0) : terminalMark(n.x, n.y, c, on ? '#e8f0fd' : '#fff');
+        if (V.z >= 12) labels += '<text text-anchor="middle" x="' + fx(x, 1) + '" y="' + fx(y + below, 1) + '">' + esc(n.tag) + '</text><text class="s" text-anchor="middle" x="' + fx(x, 1) + '" y="' + fx(y + below + 13, 1) + '">' + q + '</text>';
+      } else if (on || bad[n.id] || tool !== 'terminal' && V.z > 18) marks += '<circle cx="' + fx(x, 1) + '" cy="' + fx(y, 1) + '" r="' + (on || bad[n.id] ? 6 : 2.6) + '" fill="' + (on ? acc : bad[n.id] ? '#fff' : '#5d7186') + '" stroke="' + (on ? '#fff' : bad[n.id] === 'deadEnd' ? '#c77700' : bad[n.id] ? '#c62828' : 'none') + '" stroke-width="2.2"/>';
+      if (warn[n.id] && air(n)) marks += '<circle cx="' + fx(x + 11, 1) + '" cy="' + fx(y - 11, 1) + '" r="4" fill="#c77700"/>';
+    });
+    svg.innerHTML = '<defs><pattern id="skG" width="' + gp + '" height="' + gp + '" patternUnits="userSpaceOnUse" x="' + V.x + '" y="' + V.y + '"><path d="M' + gp + ' 0H0V' + gp + '" fill="none" stroke="#e6ecf2" stroke-width="1"/></pattern>' +
+      '<pattern id="skB" width="' + gp * 5 + '" height="' + gp * 5 + '" patternUnits="userSpaceOnUse" x="' + V.x + '" y="' + V.y + '"><path d="M' + gp * 5 + ' 0H0V' + gp * 5 + '" fill="none" stroke="#cfd9e3" stroke-width="1"/></pattern></defs>' +
+      '<rect width="100%" height="100%" fill="url(#skG)"/><rect width="100%" height="100%" fill="url(#skB)"/><g id="skW" transform="translate(' + V.x + ' ' + V.y + ')">' + back + body + marks + labels + '<g id="skP"></g></g>';
+    svg.setAttribute('class', tool === 'select' ? 'sel' : '');
+    preview();
+  }
+
+  /* ---------- picking and preview ---------- */
+  function hit(w, far) { // nearest element under the pointer
+    var s = sys(), best = null, r = (far ? 20 : 13) / V.z;
+    s.nodes.forEach(function (n) { var d = Math.hypot(n.x - w.x, n.y - w.y), k = n.type === 'unit' ? 24 / V.z : r; if (d <= k && (!best || d < best.dist)) best = { node: n.id, dist: d, x: n.x, y: n.y }; });
+    if (best) return best;
+    s.ducts.forEach(function (d) { var p = Sketch.project(s, d, w.x, w.y); if (p.dist <= Math.max(r * 0.7, wide(d) / 2 / V.z) && (!best || p.dist < best.dist)) best = { duct: d.id, dist: p.dist }; });
+    if (best) { var d = get(best.duct), t = Sketch.snapOn(s, d, w.x, w.y, step()), a = get(d.a), b = get(d.b); best.t = t; best.x = a.x + (b.x - a.x) * t; best.y = a.y + (b.y - a.y) * t; }
+    return best;
+  }
+  function target(w, far) { // where the duct being drawn would end
+    var h = hit(w, far), s = sys(), root = draw.node || draw.duct && get(draw.duct).a;
+    if (typed && Math.hypot(w.x - draw.x, w.y - draw.y) < step()) return { x: draw.x + (draw.ux == null ? 1 : draw.ux) * 2, y: draw.y + (draw.uy || 0) * 2 }; // typing on without moving the pointer continues straight on
+    if (h && h.node) return h;
+    if (h && h.duct && h.duct !== draw.duct && !(root && Sketch.connected(s, root, get(h.duct).a))) return h;
+    return Sketch.snapEnd(draw, w.x, w.y, step());
+  }
+  function grillePlace(w) { // the grille goes on the side of the duct where the pointer is
+    var h = hit(w), n = h && h.node && get(h.node), l = n ? Sketch.ductsAt(sys(), n.id) : [];
+    if (n && n.type === 'unit') return null;
+    if (!h) { h = hit(w, true); if (!h || h.node) return null; }
+    var d = n ? l[0] : get(h.duct); if (!d) return null;
+    var a = get(d.a), b = get(d.b), k = (w.x - a.x) * -(b.y - a.y) + (w.y - a.y) * (b.x - a.x);
+    return { node: h.node, duct: d.id, t: h.t, x: h.x, y: h.y, side: k < 0 ? -1 : 1 };
+  }
+  function preview() {
+    var g = $('skP'), t = '';
+    if (!g) return;
+    if (draw && cursor) {
+      var e = target(cursor), l = Math.hypot(e.x - draw.x, e.y - draw.y), rs = tool === 'riser';
+      t = line(draw, e, rs ? 5 : wide(sys().size), '#1657c4', ' opacity=".35"') + '<circle cx="' + e.x * V.z + '" cy="' + e.y * V.z + '" r="5" fill="#1657c4"/>';
+      if (l > 0.001) t += '<text x="' + (e.x * V.z + 14) + '" y="' + (e.y * V.z - 12) + '">' + (rs ? 'Vertical, ' + (typed ? esc(typed) : trim(rise, 2)) + ' m' : typed ? esc(typed) + ' m' : 'type the length, m') + '</text>';
+    } else if (cursor && tool === 'grille') {
+      var gp = grillePlace(cursor);
+      if (gp) { var pd = get(gp.duct); t = grilleMark(gp.x, gp.y, '#1657c4', '#e8f0fd', wide(pd), angleOf(sys(), pd), gp.side, 0.4, sys().kind === 'extract'); }
+    } else if (cursor && tool === 'cap') {
+      var ch = hit(cursor, true);
+      if (ch && ch.node) t = '<circle cx="' + ch.x * V.z + '" cy="' + ch.y * V.z + '" r="11" fill="none" stroke="#1657c4" stroke-width="2"/>';
+    } else if (cursor && (tool === 'terminal' || tool === 'flow')) {
+      var mark = tool === 'flow' ? flowMark : terminalMark;
+      var h = hit(cursor), p = !(h && h.node) && Sketch.branchPlan(sys(), cursor.x, cursor.y, step());
+      if (p) t = line({ x: p.px, y: p.py }, p, wide({ shape: 'round', d: sys().terminal.conn }), '#1657c4', ' opacity=".35"') + mark(p.x, p.y, '#1657c4', '#e8f0fd');
+      else if (!h) t = mark(Math.round(cursor.x / step()) * step(), Math.round(cursor.y / step()) * step(), '#1657c4', '#e8f0fd');
+      else t = '<circle cx="' + h.x * V.z + '" cy="' + h.y * V.z + '" r="11" fill="none" stroke="#1657c4" stroke-width="2"/>';
+    } else if (cursor && tool !== 'select') {
+      var k = hit(cursor), x = k ? k.x : Math.round(cursor.x / step()) * step(), y = k ? k.y : Math.round(cursor.y / step()) * step();
+      t = '<circle cx="' + x * V.z + '" cy="' + y * V.z + '" r="6" fill="none" stroke="#1657c4" stroke-width="2"/>';
+    }
+    g.innerHTML = t;
+  }
+  function hint() {
+    var s = sys(), t = { select: 'Click to select, Shift+click for more, Shift+drag for an area. Drag a point to move it. The sketch is not to scale. Drag the background to pan, scroll to zoom.',
+      unit: 'Click to place the air unit.', terminal: 'Click beside a duct or on an open end. The terminal gets its own round duct of 1 m.',
+      flow: 'Click an open end, or beside a duct for a branch. Use it when only the airflow is known and the ducts beyond are not.',
+      grille: 'Click a duct on the side where the grille goes. An open end works too.', cap: 'Click an open end to close it.',
+      duct: draw ? 'Type the length in metres, then click the end or press Enter. The sketch is not to scale. Esc stops.' : Sketch.unit(s) ? 'Click a duct or an open end to start a new duct.' : 'Click to place the air unit and start drawing.',
+      riser: draw ? 'Choose the side on which to show the vertical duct. Its height is set on the right.' : 'Click the end of a duct to go up or down from there.' }[tool];
+    if (!s.nodes.length && tool === 'select') t = 'Start with the air unit: choose Air unit and click on the sketch.';
+    $('sysHint').textContent = toast || t; $('sysHint').className = 'shint' + (toast ? ' bad' : '');
+  }
+
+  /* ---------- drawing actions ---------- */
+  function setTool(t) { tool = t; draw = null; typed = ''; render(); }
+  function stopDraw() { draw = null; typed = ''; render(); }
+  function start(w, far) {
+    var s = sys(), h = hit(w, far), free = { x: Math.round(w.x / step()) * step(), y: Math.round(w.y / step()) * step() };
+    if (h && h.duct && get(h.duct).rise) { say('A vertical duct cannot be split. Start at its end'); return; }
+    if (h && h.node) {
+      var l = Sketch.ductsAt(s, h.node).length, n = get(h.node);
+      if (n.type === 'terminal' && l) { say('A terminal takes one duct. Start from the duct itself'); return; }
+      if (n.type === 'point' && l >= 3) { say('Three ducts already meet here. Start the next branch a little further along'); return; }
+    }
+    draw = h ? { node: h.node, duct: h.duct, t: h.t, x: h.x, y: h.y } : free;
+    typed = ''; later(); hint();
+  }
+  function place(w, far) {
+    var len = typed ? parse(typed) : null;
+    if (typed && !(len > 0)) { say('Type a length in metres'); return; }
+    var e = target(w, far), from = draw, up = tool === 'riser' ? (len ? len * (rise < 0 ? -1 : 1) : rise) : 0;
+    if (e.node && e.node === from.node || Math.hypot(e.x - from.x, e.y - from.y) < 1e-6) { stopDraw(); return; }
+    var next = commit(function () {
+      var s = sys(), a = from.node, b = e.node;
+      if (from.duct) { a = Sketch.split(s, from.duct, from.t); if (a.error) return a; }
+      if (!a) a = Sketch.addNode(s, Sketch.unit(s) ? 'point' : 'unit', from.x, from.y);
+      if (e.duct) { b = Sketch.split(s, e.duct, e.t); if (b.error) return b; }
+      if (!b) b = Sketch.addNode(s, 'point', e.x, e.y);
+      var d = Sketch.addDuct(s, a, b, s.size, up);
+      if (d.error) return d;
+      if (len && !up) get(d).len = len;
+      if (up) rise = up;
+      sel = up ? [d] : [];
+      return { node: b, stop: !!(e.node || e.duct) };
+    });
+    if (!next) return;
+    typed = '';
+    if (up) tool = 'duct';
+    if (next.stop) draw = null; else { var n = get(next.node); draw = { node: n.id, x: n.x, y: n.y, ux: Math.sign(Math.round((n.x - from.x) * 1e4)), uy: Math.sign(Math.round((n.y - from.y) * 1e4)) }; }
+    render();
+  }
+  function putGrille(w) {
+    var p = grillePlace(w), n = p && p.node && get(p.node);
+    if (!p) { say('Click a duct to place a grille on it'); return; }
+    if (n && n.type === 'grille') { sel = [n.id]; render(); return; }
+    commit(function () {
+      var id = p.node ? Sketch.convert(sys(), p.node, 'grille', p.side) : Sketch.putGrille(sys(), p.duct, p.t, p.side);
+      if (!id.error) sel = [id];
+      return id;
+    });
+  }
+  function putCap(w) {
+    var h = hit(w, true);
+    if (!h || !h.node) { say('Click an open end to close it'); return; }
+    commit(function () { var id = Sketch.convert(sys(), h.node, 'cap'); if (!id.error) sel = [id]; return id; });
+  }
+  function putTerminal(w, far) {
+    var h = hit(w, far), flow = tool === 'flow';
+    if (h && h.node) {
+      var n = get(h.node), l = Sketch.ductsAt(sys(), n.id).length;
+      if (n.type === 'terminal' && !n.flow === !flow) { sel = [n.id]; render(); return; }
+      if (n.type === 'unit' || l > 1) { say('This goes to open ends. Click beside a duct to add a branch'); return; }
+      if (l) commit(function () { var id = flow || n.type === 'terminal' ? Sketch.convert(sys(), n.id, flow ? 'flow' : 'terminal') : Sketch.extendTerminal(sys(), n.id); if (!id.error) sel = [id]; return id; });
+      return;
+    }
+    commit(function () {
+      var s = sys(), p = Sketch.branchPlan(s, w.x, w.y, step());
+      var id = p ? Sketch.branchTerminal(s, p, flow) : Sketch.addTerminal(s, Math.round(w.x / step()) * step(), Math.round(w.y / step()) * step(), flow);
+      if (!id.error) sel = [id];
+      return id;
+    });
+  }
+  function putUnit(w, far) {
+    var s = sys(), h = hit(w, far);
+    if (Sketch.unit(s)) { say('This system already has an air unit'); return; }
+    if (h && (h.duct || Sketch.ductsAt(s, h.node).length > 1 || get(h.node).type !== 'point')) { say('Place the unit at an open end or on an empty spot'); return; }
+    commit(function () {
+      if (h) { var n = get(h.node); s.nodes[s.nodes.indexOf(n)] = { id: n.id, type: 'unit', x: n.x, y: n.y }; sel = [n.id]; }
+      else sel = [Sketch.addNode(s, 'unit', Math.round(w.x / step()) * step(), Math.round(w.y / step()) * step())];
+    });
+    var u = Sketch.unit(sys()); tool = 'duct'; draw = { node: u.id, x: u.x, y: u.y }; render();
+  }
+  function removeSel() {
+    if (!sel.length) return;
+    var ids = sel; sel = []; draw = null;
+    commit(function () { Sketch.remove(sys(), ids); });
+  }
+
+  /* ---------- pointer ---------- */
+  var ptr = {}, act = null;
+  function at(ev) { var b = svg.getBoundingClientRect(); return { px: ev.clientX - b.left, py: ev.clientY - b.top }; }
+  svg.addEventListener('pointerdown', function (ev) {
+    if (ev.button === 2) return;
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); // finishes a value being typed
+    var p = at(ev), w = toWorld(p.px, p.py), far = ev.pointerType === 'touch', ids;
+    ptr[ev.pointerId] = p; ids = Object.keys(ptr);
+    try { svg.setPointerCapture(ev.pointerId); } catch (e) { /* pointer already gone */ }
+    if (ids.length === 2) { if (act && act.kind === 'drag') cancelDrag(); act = { kind: 'pinch' }; return; }
+    var h = tool === 'select' && ev.button === 0 ? hit(w, far) : null;
+    act = { kind: 'press', px: p.px, py: p.py, vx: V.x, vy: V.y, hit: h, far: far, shift: ev.shiftKey, middle: ev.button === 1 };
+    if (ev.button === 1) ev.preventDefault();
+  });
+  svg.addEventListener('pointermove', function (ev) {
+    var p = at(ev), w = toWorld(p.px, p.py);
+    if (act && act.kind === 'pinch' && ptr[ev.pointerId]) {
+      var k = Object.keys(ptr), a = ptr[k[0]], b = ptr[k[1]];
+      if (!a || !b) return;
+      var d0 = Math.hypot(a.px - b.px, a.py - b.py), cx = (a.px + b.px) / 2, cy = (a.py + b.py) / 2;
+      ptr[ev.pointerId] = p; a = ptr[k[0]]; b = ptr[k[1]];
+      V.x += (a.px + b.px) / 2 - cx; V.y += (a.py + b.py) / 2 - cy;
+      zoom(Math.hypot(a.px - b.px, a.py - b.py) / Math.max(1, d0), (a.px + b.px) / 2, (a.py + b.py) / 2);
+      return;
+    }
+    if (ptr[ev.pointerId]) ptr[ev.pointerId] = p;
+    cursor = w;
+    if (act && act.kind === 'press' && Math.hypot(p.px - act.px, p.py - act.py) > (act.far ? 9 : 4)) {
+      if (act.hit && act.hit.node && !act.shift) { act.kind = 'drag'; act.before = JSON.stringify(P); if (sel.indexOf(act.hit.node) < 0) sel = [act.hit.node]; }
+      else act.kind = act.shift && tool === 'select' ? 'area' : 'pan';
+    }
+    if (act && act.kind === 'pan') { V.x = act.vx + p.px - act.px; V.y = act.vy + p.py - act.py; svg.classList.add('pan'); later(); }
+    else if (act && act.kind === 'drag') { Sketch.drag(sys(), act.hit.node, w.x, w.y, step()); res = Sketch.solve(sys()); later(); totals(); }
+    else if (act && act.kind === 'area') {
+      var q = toWorld(act.px, act.py);
+      $('skP').innerHTML = '<rect x="' + Math.min(q.x, w.x) * V.z + '" y="' + Math.min(q.y, w.y) * V.z + '" width="' + Math.abs(q.x - w.x) * V.z + '" height="' + Math.abs(q.y - w.y) * V.z + '" fill="#1657c41a" stroke="#1657c4" stroke-dasharray="4 3"/>';
+    } else preview();
+  });
+  function cancelDrag() { P = JSON.parse(act.before); act = null; render(); }
+  svg.addEventListener('pointerup', function (ev) {
+    var p = at(ev), w = toWorld(p.px, p.py), a = act;
+    delete ptr[ev.pointerId];
+    if (a && a.kind === 'pinch') { if (!Object.keys(ptr).length) act = null; return; }
+    act = null; svg.classList.remove('pan');
+    if (!a) return;
+    if (a.kind === 'drag') { if (JSON.stringify(P) !== a.before) push(a.before); render(); return; }
+    if (a.kind === 'area') {
+      var q = toWorld(a.px, a.py), x0 = Math.min(q.x, w.x), x1 = Math.max(q.x, w.x), y0 = Math.min(q.y, w.y), y1 = Math.max(q.y, w.y), ins = function (n) { return n.x >= x0 && n.x <= x1 && n.y >= y0 && n.y <= y1; };
+      var s = sys(); sel = s.nodes.filter(function (n) { return n.type !== 'point' && ins(n); }).concat(s.ducts.filter(function (d) { return ins(get(d.a)) && ins(get(d.b)); })).map(function (e) { return e.id; });
+      render(); return;
+    }
+    if (a.kind !== 'press' || a.middle) return;
+    cursor = w;
+    if (tool === 'select') {
+      var id = a.hit && (a.hit.node || a.hit.duct);
+      if (a.shift && id) { var i = sel.indexOf(id); if (i < 0) sel = sel.concat(id); else sel = sel.filter(function (k) { return k !== id; }); }
+      else sel = id ? [id] : [];
+      render();
+    } else if (tool === 'terminal' || tool === 'flow') putTerminal(w, a.far);
+    else if (tool === 'grille') putGrille(w); else if (tool === 'cap') putCap(w);
+    else if (tool === 'unit') putUnit(w, a.far);
+    else if (draw) place(w, a.far); else start(w, a.far);
+  });
+  svg.addEventListener('pointercancel', function (ev) { delete ptr[ev.pointerId]; if (act && act.kind === 'drag') cancelDrag(); act = null; });
+  svg.addEventListener('pointerleave', function () { if (!act) { cursor = null; preview(); } });
+  svg.addEventListener('contextmenu', function (ev) { ev.preventDefault(); if (draw) stopDraw(); });
+  svg.addEventListener('wheel', function (ev) { ev.preventDefault(); var p = at(ev); zoom(Math.exp(-ev.deltaY * (ev.deltaMode ? 0.05 : ev.ctrlKey ? 0.01 : 0.0015)), p.px, p.py); }, { passive: false });
+
+  /* ---------- keyboard ---------- */
+  document.addEventListener('keydown', function (ev) {
+    if ($('app').dataset.tab !== 'system' || $('dlg').open || /^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) return;
+    var k = ev.key, c = ev.ctrlKey || ev.metaKey, low = k.toLowerCase();
+    if (c) {
+      if (low === 'z' && !ev.shiftKey) travel(past, future); else if (low === 'y' || low === 'z') travel(future, past);
+      else if (low === 'a') { sel = sys().nodes.filter(air).map(function (n) { return n.id; }); tool = 'select'; draw = null; render(); }
+      else return;
+      ev.preventDefault(); return;
+    }
+    if (ev.altKey) return;
+    if (draw && /^[0-9.,]$/.test(k)) { typed += k; preview(); }
+    else if (draw && typed && k === 'Backspace') { typed = typed.slice(0, -1); preview(); }
+    else if (draw && typed && k === 'Enter') { if (cursor) place(cursor); }
+    else if (!draw && sel.length && /^[0-9]$/.test(k) && $('pf-over')) { $('pf-over').focus(); $('pf-over').select(); return; } // the digit lands in the length field
+    else if (k === 'Escape') { if (act && act.kind === 'drag') cancelDrag(); else if (typed) { typed = ''; preview(); } else if (draw) stopDraw(); else if (tool !== 'select') setTool('select'); else { sel = []; render(); } }
+    else if (k === 'Delete' || k === 'Backspace') removeSel();
+    else if ({ v: 1, u: 1, d: 1, r: 1, t: 1, g: 1, a: 1, e: 1 }[low]) setTool({ v: 'select', u: 'unit', d: 'duct', r: 'riser', t: 'terminal', g: 'grille', a: 'flow', e: 'cap' }[low]);
+    else return;
+    ev.preventDefault();
+  });
+
+  /* ---------- properties: F holds the setters of the fields on show ---------- */
+  function common(list, f) { var v = f(list[0]); return list.every(function (x) { return f(x) === v; }) ? v : undefined; }
+  function field(key, label, html, set, unitText) { F.push(set); return '<div class="f"><label for="pf-' + key + '">' + label + (unitText ? '<span class="unit">' + unitText + '</span>' : '') + '</label>' + html.replace('@', 'id="pf-' + key + '" data-i="' + (F.length - 1) + '"') + '</div>'; }
+  // o = { min, max, blank: text shown when empty is allowed, int }
+  function numField(key, label, unitText, v, o, set) {
+    return field(key, label, '<input type="text" inputmode="decimal" @ value="' + (v == null ? '' : trim(v, 4)) + '" placeholder="' + esc(v === undefined ? 'different values' : o.blank || '') + '">', function (el) {
+      if (!el.value.trim() && (o.blank != null || v === undefined)) return o.blank != null ? function () { set(null); } : null;
+      var n = parse(el.value);
+      if (!(n >= o.min && n <= o.max)) return 'Enter a number from ' + o.min + ' to ' + o.max + (o.blank ? ', or leave empty' : '');
+      return function () { set(n); };
+    }, unitText);
+  }
+  function textField(key, label, v, max, set) { return field(key, label, '<input type="text" @ maxlength="' + max + '" value="' + esc(v == null ? '' : v) + '" placeholder="' + (v === undefined ? 'different values' : '') + '">', function (el) { return function () { set(el.value.trim()); }; }); }
+  function pick(key, label, v, opts, set, unitText) { // opts = [[value, text]]
+    if (v !== undefined && !opts.some(function (o) { return o[0] === v; })) opts = opts.concat([[v, String(v)]]);
+    return field(key, label, '<select @>' + (v === undefined ? '<option value="-1" selected>different values</option>' : '') + opts.map(function (o, i) { return '<option value="' + i + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>', function (el) { var o = opts[el.value]; return o ? function () { return set(o[0]); } : null; }, unitText);
+  }
+  function mm(list, pre) { return list.map(function (v) { return [v, (pre || '') + v]; }); }
+  function sizeFields(list, set) { // list = objects with shape, d, w, h, flex
+    var shape = common(list, function (d) { return d.shape === 'rect' ? 'rect' : d.flex ? 'flex' : 'round'; });
+    var t = pick('shape', 'Type', shape, [['round', 'Round'], ['rect', 'Rectangular'], ['flex', 'Flexible']], function (v) { set(function (d) { return { shape: v === 'rect' ? 'rect' : 'round', flex: v === 'flex', d: d.d || 250, w: d.w || 400, h: d.h || 200 }; }); });
+    var one = function (k) { return common(list, function (d) { return d[k]; }); }, put = function (k) { return function (v) { set(function (d) { var r = { shape: d.shape, d: d.d, w: d.w, h: d.h, flex: d.flex }; r[k] = v; return r; }); }; };
+    if (shape === 'rect') t += '<div class="two">' + pick('w', 'Width W', one('w'), mm(Calc.SIDES), put('w'), 'mm') + pick('h', 'Height H', one('h'), mm(Calc.SIDES), put('h'), 'mm') + '</div>';
+    else if (shape) t += pick('d', 'Diameter', one('d'), mm(Calc.ROUND, 'Ø '), put('d'), 'mm');
+    return t;
+  }
+  function list(rows) { return '<dl>' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>'; }
+  function span(x, n) { return fx(x.def, n) + (x.hi - x.lo > 0.5 * Math.pow(10, -n) ? ' (' + fx(x.lo, n) + '–' + fx(x.hi, n) + ')' : ''); }
+  function ductRes(id) { return res.ducts.filter(function (d) { return d.id === id; })[0]; }
+
+  var DEVICES = [['', 'Add device…'], ['f', 'Filter'], ['s', 'Silencer'], ['k', 'Fire damper'], ['o', 'Other device'], ['damper', 'Damper, open'], ['louvre', 'Wall louvre']].concat(Object.keys(Net.CURVES).map(function (k) { return ['c' + k, Net.CURVES[k].label]; }));
+  function newDevice(k) {
+    if (Net.ZETA[k]) return { type: k, label: '' };
+    if (k[0] === 'c') return { type: 'curve', label: '', model: k.slice(1) };
+    return { f: { type: 'device', label: 'Filter', dp: 50 }, s: { type: 'device', label: 'Silencer', dp: 60 }, k: { type: 'device', label: 'Fire damper', dp: 15 }, o: { type: 'device', label: 'Device', dp: 0 } }[k];
+  }
+  function devices(d) {
+    return '<h3>Devices</h3>' + d.devices.map(function (v, i) {
+      var c = v.type === 'curve' ? Net.CURVES[v.model].label : v.type === 'device' ? '' : Net.ZETA[v.type].label, z = Net.ZETA[v.type];
+      return '<div class="dev">' + (c ? '<b>' + esc(c) + '</b>' : '') + textField('dl' + i, 'Label', v.label, 60, function (t) { v.label = t; }) +
+        (v.type === 'device' ? numField('dp' + i, 'Pressure loss', 'Pa', v.dp, { min: 0, max: 10000 }, function (n) { v.dp = n; }) : '') +
+        (z ? numField('dz' + i, 'Coefficient ζ', '', v.zeta == null ? null : v.zeta, { min: 0, max: 1000, blank: z.def + ' (typical)' }, function (n) { if (n == null) delete v.zeta; else v.zeta = n; }) : '') +
+        '<button class="btn sm" data-dev="' + i + '">Remove</button></div>';
+    }).join('') + pick('dev', 'Type', '', DEVICES, function (k) { if (k) d.devices.push(newDevice(k)); }) + (d.devices.some(function (v) { return v.type === 'device'; }) ? '<p class="hint">Preset losses are rough guide values. Enter the value from the data sheet.</p>' : '');
+  }
+  function zetaField(key, label, n, map, duct, item, dflt) {
+    return numField(key, label, '', n[map] && n[map][duct] != null ? n[map][duct] : null, { min: -10, max: 100, blank: item ? trim(item.zeta.def, 3) + ' (automatic)' : dflt || 'automatic' }, function (v) { n[map] = n[map] || {}; if (v == null) delete n[map][duct]; else n[map][duct] = v; });
+  }
+
+  function endField(n) { // what is at the end of a duct
+    if (Sketch.ductsAt(sys(), n.id).length !== 1) return '';
+    return pick('kind', 'End of the duct', Sketch.endKind(n), [['open', 'Open'], ['terminal', 'Terminal'], ['flow', 'Airflow, layout not known yet'], ['grille', 'Duct grille'], ['cap', 'End cap']], function (v) { return Sketch.convert(sys(), n.id, v); });
+  }
+  function velocityFields(s) {
+    var A = Calc.PRESETS, now = Object.keys(A).filter(function (k) { return A[k].main[2] === s.vMain && A[k].branch[2] === s.vBranch; })[0] || '';
+    return '<h3>Maximum velocity</h3>' + pick('vp', 'Application', now, Object.keys(A).map(function (k) { return [k, A[k].label]; }).concat(now ? [] : [['', 'Own values']]), function (k) { if (k) { s.vMain = A[k].main[2]; s.vBranch = A[k].branch[2]; } }) +
+      '<div class="two">' + numField('vm', 'Main ducts', 'm/s', s.vMain, { min: 0.1, max: 50 }, function (v) { s.vMain = v; }) + numField('vb', 'Branches', 'm/s', s.vBranch, { min: 0.1, max: 50 }, function (v) { s.vBranch = v; }) + '</div>' +
+      '<p class="hint">A branch serves one terminal or grille. Ducts above the maximum turn red. Select a duct to give it its own maximum.</p>';
+  }
+  function props() {
+    var s = sys(), t = '', all = sel.map(get), is = function (k) { return all.every(function (e) { return k === 'duct' ? e.id[0] === 'd' : k === 'air' ? e.id[0] === 'n' && air(e) : e.type === k; }); }, del = '<div class="row" style="margin-top:14px;flex-wrap:wrap">@<button class="btn sm" data-act="del">Delete</button></div>';
+    F = [];
+    if (!all.length) {
+      t = (tool === 'select' ? velocityFields(s).replace('<h3>Maximum velocity</h3>', '<h2>Maximum velocity</h2>') + '<h3>New ducts</h3>' : '<h2>New ducts</h2>') + sizeFields([s.size], function (f) { s.size = f(s.size); }) + (tool === 'riser' ? numField('rise', 'Height, minus = down', 'm', rise, { min: -500, max: 500 }, function (v) { if (v) rise = v; }) : '') +
+        '<h3>New terminals, grilles and airflows</h3>' + numField('tq', 'Airflow', 'm³/h', s.terminal.q, { min: 1, max: 500000 }, function (v) { s.terminal.q = v; }) + '<div class="two">' + numField('tdp', 'Pressure loss', 'Pa', s.terminal.dp, { min: 0, max: 10000 }, function (v) { s.terminal.dp = v; }) +
+        pick('tc', 'Connection', s.terminal.conn, mm(Calc.ROUND, 'Ø '), function (v) { s.terminal.conn = v; }, 'mm') + '</div>' +
+        '<h3>System</h3>' + textField('sn', 'Name', s.name, 60, function (v) { if (v) s.name = v; }) + pick('sk', 'Kind', s.kind, [['supply', 'Supply'], ['extract', 'Extract']], function (v) { s.kind = v; }) +
+        '<div class="two">' + numField('st', 'Air temperature', '°C', s.temp, { min: -40, max: 90 }, function (v) { s.temp = v; }) + numField('sa', 'Available', 'Pa', s.available, { min: 0, max: 10000, blank: 'optional' }, function (v) { s.available = v; }) + '</div>' +
+        numField('sf', 'Flexible duct factor', '× smooth pipe', s.flexFactor, { min: 1, max: 50 }, function (v) { s.flexFactor = v; }) + '<p class="hint">Available = external pressure of the air unit. The flexible duct factor of 7 comes from Helios.</p>' + (tool === 'select' ? '' : velocityFields(s));
+    } else if (is('air')) {
+      var one = all.length === 1, n0 = all[0], set = function (k) { return function (v) { all.forEach(function (n) { n[k] = v; }); }; }, val = function (k) { return common(all, function (n) { return n[k]; }); }, r = one && res.terminals.filter(function (x) { return x.id === n0.id; })[0];
+      var g = is('grille'), plain = all.every(function (n) { return n.type === 'terminal' && !n.flow; }), flows = all.every(function (n) { return n.flow; }), what = g ? 'Duct grille' : flows ? 'Airflow' : 'Terminal', gshape = g ? common(all, function (n) { var d = Sketch.ductsAt(s, n.id)[0]; return d && d.shape; }) : null, model = g ? val('model') : null;
+      t = '<h2>' + (one ? what + ' ' + esc(n0.tag) : all.length + (g ? ' duct grilles' : flows ? ' airflows' : plain ? ' terminals' : ' terminals and grilles')) + '</h2>' + (one ? endField(n0) + textField('tag', 'Tag', n0.tag, 30, set('tag')) : '') + textField('room', 'Room', val('room'), 60, set('room')) +
+        numField('q', 'Airflow', 'm³/h', val('q'), { min: 0, max: 500000 }, set('q'));
+      if (g && gshape) {
+        t += pick('gm', 'Grille', model, Object.keys(Net.GRILLES).filter(function (k) { return Net.GRILLES[k].shape === gshape; }).map(function (k) { return [k, Net.GRILLES[k].label]; }).concat([[null, 'Other, own pressure loss']]), function (v) { all.forEach(function (n) { n.model = v; n.size = null; }); });
+        if (model) {
+          var fits = Object.keys(Net.GRILLES[model].ak).filter(function (k) { return all.every(function (n) { return Net.grilleFits(model, k, Sketch.ductsAt(s, n.id)[0]); }); }), gd = one && Sketch.grilleData(s, n0);
+          t += pick('gs', 'Size L×H', val('size'), [[null, 'Automatic' + (gd && !n0.size ? ' (' + gd.size.replace('x', '×') + ')' : '')]].concat(fits.map(function (k) { return [k, k.replace('x', '×')]; })), set('size'), 'mm');
+          if (gd) t += list([['Velocity in the grille', fx(gd.v, 1) + ' m/s'], ['Pressure loss', fx(gd.dp, 1) + ' Pa']]);
+          t += '<p class="hint">Automatic = smallest size with at most 3 m/s in the grille. Losses from the Cairox data sheets, damper fully open.</p>';
+        }
+      }
+      if (!g || !model || one && !Sketch.grilleData(s, n0)) t += numField('dp', flows ? 'Pressure loss beyond this point' : 'Pressure loss', 'Pa', val('dp'), { min: 0, max: 10000 }, set('dp'));
+      if (flows) t += '<p class="hint">Enter the loss you expect for the ducts and terminals still to be drawn. With 0 Pa the required pressure is too low.</p>';
+      if (plain) t += pick('conn', 'Connection', val('conn'), mm(Calc.ROUND, 'Ø '), set('conn'), 'mm');
+      if (g && one) {
+        var gf = Sketch.unit(s) && Sketch.connected(s, Sketch.unit(s).id, n0.id) ? Sketch.fitting(s, n0.id, Sketch.orient(s, Sketch.unit(s).id)) : null, go1 = gf && gf.out && gf.out[0], gi = go1 && ductRes(go1.id), itm = function (k) { return gi && gi.items.filter(function (i) { return i.kind === k; })[0]; };
+        if (go1) t += zetaField('gz', 'ζ for the air that passes', n0, 'zeta', go1.id, itm('pass')) + (itm('reducer') ? zetaField('gy', 'Reducer ζ', n0, 'zetaReducer', go1.id, itm('reducer')) : '');
+      }
+      t += (r ? '<h3>Result</h3>' + list([['Path loss', span(r.loss, 1) + ' Pa'], ['To throttle', fx(r.excess, 1) + ' Pa']]) : '') +
+        del.replace('@', (g ? '<button class="btn sm" data-act="flip">Other side</button>' : '') + (one && plain ? '<button class="btn sm" data-act="like">Place more like this</button>' : ''));
+    } else if (is('duct')) {
+      var d = all[0], single = all.length === 1, x = single && ductRes(d.id);
+      t = '<h2>' + (single ? (d.rise ? 'Vertical duct' : 'Duct') + (x ? ' ' + x.no : '') : all.length + ' ducts') + '</h2>' + sizeFields(all, function (f) { all.forEach(function (e) { Sketch.setSize(e, f(e)); }); });
+      if (single && d.rise) {
+        var flip = (function () { var u = Sketch.unit(s); return u && Sketch.orient(s, u.id).into[d.a] === d ? -1 : 1; })(); // height as seen from the unit
+        t += numField('rise', 'Height, minus = down', 'm', d.rise * flip, { min: -500, max: 500 }, function (v) { if (v) { d.rise = v * flip; rise = v; } });
+      }
+      t += numField('over', single && d.rise ? 'Length to calculate with' : 'Length', 'm', common(all, function (e) { return e.len; }), { min: 0, max: 10000, blank: single && d.rise ? 'as the height' : 'not entered, counted as 1 m' }, function (v) { all.forEach(function (e) { e.len = v; }); });
+      t += numField('vx', 'Maximum velocity', 'm/s', common(all, function (e) { return e.vmax; }), { min: 0.1, max: 50, blank: x ? trim(x.vmax, 2) + (d.vmax == null ? x.role === 'main' ? ' (main duct)' : ' (branch)' : '') : 'as set for the system' }, function (v) { all.forEach(function (e) { e.vmax = v; }); });
+      if (x) t += '<h3>Result</h3>' + (x.fast ? '<p class="err-t">Above the maximum of ' + trim(x.vmax, 2) + ' m/s</p>' : '') + list([['Airflow', fx(x.q * 3600, 0) + ' m³/h'], ['Velocity', fx(x.r.v, 2) + ' m/s'], ['Friction rate', fx(x.r.R, 2) + ' Pa/m'], ['Friction', fx(x.friction, 1) + ' Pa']].concat(x.items.map(function (i) { return [esc(i.label), fx(i.dp.def, 1) + ' Pa']; }), [['Total', span(x.loss, 1) + ' Pa']]));
+      if (single) t += devices(d);
+      if (all.some(function (e) { return !e.rise; })) t += '<h3>Split</h3>' + numField('ev', 'Piece length', 'm', every, { min: 0.05, max: 1000 }, function (v) { every = v; }) + '<button class="btn sm" data-act="split">Split into pieces</button><p class="hint" style="margin-top:6px">Counted from the air unit. The last piece takes the rest.</p>';
+      t += del.replace('@', '');
+    } else if (all.length === 1 && all[0].type === 'unit') {
+      t = '<h2>Air unit</h2>' + numField('sa', 'Available external pressure', 'Pa', s.available, { min: 0, max: 10000, blank: 'optional' }, function (v) { s.available = v; }) + (res.ok ? list([['Airflow', fx(res.q * 3600, 0) + ' m³/h'], ['Required', span(res.required, 1) + ' Pa']]) : '') + del.replace('@', '');
+    } else if (all.length === 1) t = pointProps(s, all[0]) + del.replace('@', '');
+    else {
+      var c = { terminal: 0, duct: 0 }; all.forEach(function (e) { if (e.id[0] === 'd') c.duct++; else if (air(e)) c.terminal++; });
+      t = '<h2>' + all.length + ' elements</h2><p class="hint">Choose one kind to edit the values together.</p><div class="row" style="margin-top:10px;flex-wrap:wrap">' + (c.terminal ? '<button class="btn sm" data-act="onlyT">' + c.terminal + ' terminals and grilles</button>' : '') + (c.duct ? '<button class="btn sm" data-act="onlyD">' + c.duct + ' ducts</button>' : '') + '</div>' + del.replace('@', '');
+    }
+    $('props').innerHTML = t;
+  }
+  function pointProps(s, n) {
+    var u = Sketch.unit(s), f = u && Sketch.connected(s, u.id, n.id) ? Sketch.fitting(s, n.id, Sketch.orient(s, u.id)) : null, t = '';
+    if (!f || f.kind === 'end' || f.kind === 'cross') return '<h2>' + (n.cap ? 'End cap' : 'Point') + '</h2>' + endField(n) + '<p class="hint">' + (f && f.kind === 'cross' ? Sketch.MESSAGES.tooMany : f ? (n.cap ? 'The duct is closed here.' : 'Open end. Continue the duct or choose what comes here.') : 'Not connected to the air unit yet.') + '</p>';
+    var item = function (d, kinds) { var r = ductRes(d.id); return r && r.items.filter(function (i) { return kinds.indexOf(i.kind) >= 0; })[0]; };
+    if (f.kind === 'tee') {
+      var name = function (d) { var r = ductRes(d.id); return 'Duct ' + (r ? r.no + ', ' : '') + sizeText(d); };
+      t = '<h2>' + (f.main ? 'Tee' : 'T end') + '</h2>' + pick('main', 'Straight run', n.main == null ? null : n.main, [[null, 'Automatic, from the sketch'], ['', 'None (T end)']].concat(f.out.map(function (d) { return [d.id, name(d)]; })), function (v) { n.main = v; });
+      f.out.forEach(function (d, i) { t += '<h3>' + name(d) + (d.id === f.main ? ', straight' : ', branch ' + trim(f.angles[i], 0) + '°') + '</h3>' + zetaField('z' + i, 'Coefficient ζ', n, 'zeta', d.id, item(d, ['teeMain', 'teeBranch'])) + (item(d, ['reducer']) ? zetaField('y' + i, 'Reducer ζ', n, 'zetaReducer', d.id, item(d, ['reducer'])) : ''); });
+      return t + '<p class="hint">ζ applies to the velocity in that arm. The typical values are indicative.</p>';
+    }
+    var d = f.out[0], e = n.elbow || { type: 'auto', ratio: 1, plane: null }, put = function (k) { return function (v) { n.elbow = { type: e.type, ratio: e.ratio, plane: e.plane }; n.elbow[k] = v; var T = Calc.ELBOWS[d.shape][n.elbow.type]; if (T && T.r && T.r.indexOf(n.elbow.ratio) < 0) n.elbow.ratio = 1; }; };
+    if (f.kind === 'elbow') {
+      var T = Calc.ELBOWS[d.shape], def = T[e.type], usable = Object.keys(T).filter(function (k) { return !T[k].only90 || Math.abs(f.angle - 90) < 0.5; });
+      t = '<h2>Elbow ' + trim(f.angle, 0) + '°</h2>' + pick('et', 'Type', def ? e.type : 'auto', [['auto', 'Automatic, to LUKA']].concat(usable.map(function (k) { return [k, T[k].label]; })), put('type')) +
+        (def && def.r ? pick('er', d.shape === 'rect' ? 'R/W' : 'R/D', e.ratio, def.r.map(function (r) { return [r, String(r)]; }), put('ratio')) : '') +
+        (d.shape === 'rect' ? pick('ep', 'Side in the plane of the bend', e.plane, [[null, 'Automatic (' + f.plane + ')'], ['W', 'Width W'], ['H', 'Height H']], put('plane')) : '') + zetaField('z', 'Coefficient ζ', n, 'zeta', d.id, item(d, ['elbow']));
+    } else t = '<h2>' + (item(d, ['reducer']) ? 'Reducer' : 'Straight joint') + '</h2>' + (item(d, ['reducer']) ? '' : '<p class="hint">Change the size of one duct to get a reducer here.</p>');
+    if (item(d, ['reducer'])) t += zetaField('y', 'Reducer ζ', n, 'zetaReducer', d.id, item(d, ['reducer'])) + '<p class="hint">Reducer ζ applies to the higher velocity.</p>';
+    return t;
+  }
+  $('props').addEventListener('change', function (ev) {
+    var el = ev.target, set = el.dataset.i != null && F[el.dataset.i]; if (!set) return;
+    var r = set(el), old = el.parentNode.querySelector('.err-t');
+    if (old) old.remove();
+    el.classList.toggle('err', typeof r === 'string'); el.setAttribute('aria-invalid', typeof r === 'string');
+    if (typeof r === 'string') { var m = document.createElement('p'); m.className = 'err-t'; m.textContent = r; el.parentNode.appendChild(m); return; }
+    if (r) { hold = true; commit(function () { var k = r(); return k && k.error ? k : undefined; }); hold = false; } else later();
+  });
+  $('props').addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.target.blur(); });
+
+  /* ---------- tables and totals ---------- */
+  function totals() {
+    var c = res.ok && get(res.critical);
+    $('sysTotals').innerHTML = res.ok ? '<span>Airflow<b>' + fx(res.q * 3600, 0) + ' m³/h</b></span><span>Required pressure<b>' + fx(res.required.def, 1) + ' Pa</b> range ' + fx(res.required.lo, 1) + '–' + fx(res.required.hi, 1) + ' Pa</span><span>Critical path to<b>' + esc(c.tag || 'terminal') + '</b></span>' +
+      (res.margin == null ? '' : '<span' + (res.margin < 0 ? ' class="low"' : '') + '>Margin of the unit<b>' + fx(res.margin, 1) + ' Pa</b></span>') : '<span>' + (res.empty ? 'Draw a system to see its airflow and pressure.' : 'No required pressure yet. Finish the points listed under the sketch.' + (res.partial ? ' Velocities count open ends as closed.' : '')) + '</span>';
+    var over = res.ducts.filter(function (d) { return d.fast; }).length;
+    if (over) $('sysTotals').innerHTML += '<span class="low">Above maximum velocity<b>' + over + (over === 1 ? ' duct' : ' ducts') + '</b></span>';
+  }
+  function issues() {
+    var name = function (id) { if (!id) return ''; var e = get(id); if (!e) return ''; return air(e) ? e.tag + ': ' : ''; }, open = res.errors.filter(function (e) { return e.code === 'deadEnd'; }), t = '';
+    var show = res.errors.filter(function (e) { return e.code !== 'deadEnd'; });
+    if (open.length) show.push(open.length === 1 ? open[0] : { id: open[0].id, text: open.length + ' open ends. Choose a terminal, airflow, duct grille or end cap for each' });
+    show.slice(0, 8).forEach(function (e) { t += '<button data-go="' + (e.id || '') + '">' + esc(name(e.id) + e.text) + '</button>'; });
+    if (show.length > 8) t += '<span class="unit">and ' + (show.length - 8) + ' more</span>';
+    var seen = {};
+    res.warnings.forEach(function (w) { seen[w.text] = seen[w.text] || { id: w.id, n: 0 }; seen[w.text].n++; });
+    res.warnings.forEach(function (w) { if (w.code === 'velocity') seen[w.text].red = 1; });
+    Object.keys(seen).slice(0, 12).forEach(function (k) { t += '<button' + (seen[k].red ? '' : ' class="w"') + ' data-go="' + seen[k].id + '">' + esc((seen[k].n === 1 ? name(seen[k].id) : seen[k].n + ' × ') + k) + '</button>'; });
+    if (Object.keys(seen).length > 12) t += '<span class="unit">and ' + (Object.keys(seen).length - 12) + ' more, see the table</span>';
+    $('sysIssues').innerHTML = t;
+  }
+  function gridName(n) { var g = Sketch.grilleData(sys(), n); return g ? 'Cairox ' + n.model + ' ' + g.size.replace('x', '×') : 'Duct grille'; }
+  function tables() {
+    var s = sys(), head, rows, row = function (id, cells) { return '<tr' + (sel.indexOf(id) >= 0 ? ' class="on"' : '') + '>' + cells.map(function (c, i) { return i ? '<td' + (typeof c === 'object' ? ' class="n' + (c[1] ? ' low' : '') + '">' + c[0] : '>' + c) + '</td>' : '<td><button data-go="' + id + '">' + c + '</button></td>'; }).join('') + '</tr>'; };
+    [].forEach.call($('sysTabs').children, function (b) { b.setAttribute('aria-pressed', b.dataset.y === table); });
+    $('sysCount').textContent = s.ducts.length ? s.ducts.length + ' ducts, ' + s.nodes.filter(air).length + ' terminals and grilles' : '';
+    if (!res.ok && !(res.partial && table === 'ducts')) { $('sysTable').innerHTML = '<p class="hint">The table fills in when every duct leads from the air unit to a terminal, grille, airflow or end cap.</p>'; return; }
+    if (table === 'ducts') {
+      head = ['Duct', 'Size, mm', '*Airflow, m³/h', '*Length, m', '*Velocity, m/s', '*Maximum, m/s', '*Friction, Pa/m', '*Friction, Pa', '*Fittings, Pa', '*Total, Pa', 'Critical'];
+      rows = res.ducts.map(function (d) { var e = get(d.id); return row(d.id, [d.no, sizeText(e) + (e.flex ? ' flexible' : ''), [fx(d.q * 3600, 0)], [trim(Sketch.length(s, e), 2)], [fx(d.r.v, 2), d.fast], [trim(d.vmax, 2)], [fx(d.r.R, 2)], [fx(d.friction, 1)], [fx(d.loss.def - d.friction, 1)], [span(d.loss, 1)], (res.path || []).indexOf(d.id) >= 0 ? 'Yes' : '']); });
+    } else if (table === 'terminals') {
+      head = ['Terminal', 'Type', 'Room', '*Airflow, m³/h', '*Own loss, Pa', '*Path loss, Pa', '*To throttle, Pa'];
+      rows = res.terminals.slice().sort(function (a, b) { return a.excess - b.excess; }).map(function (t) { var n = get(t.id); return row(t.id, [esc(n.tag || 'Terminal'), n.type === 'grille' ? gridName(n) : n.flow ? 'Airflow only' : 'Terminal', esc(n.room), [fx(n.q, 0)], [fx(t.dp, 1)], [span(t.loss, 1)], [t.id === res.critical ? 'critical' : fx(t.excess, 1)]]); });
+    } else {
+      head = ['Duct', 'Fitting or device', '*ζ', '*Loss, Pa', 'Source', 'Note'];
+      rows = []; res.ducts.forEach(function (d) { d.items.forEach(function (i) { rows.push(row(d.id, [d.no, esc(i.label), [i.zeta ? span(i.zeta, 2) : '–'], [span(i.dp, 1)], esc(Net.SOURCES[i.src]), esc(i.note)])); }); });
+    }
+    $('sysTable').innerHTML = '<table><thead><tr>' + head.map(function (h) { return h[0] === '*' ? '<th style="text-align:right">' + h.slice(1) + '</th>' : '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+  }
+
+  // Tab moves the focus after the change event, so the panel is rebuilt a moment later and not under it
+  var hold = false;
+  function render() {
+    if (hold) { setTimeout(render, 0); return; }
+    var f = document.activeElement, id = f && f.id && $('props').contains(f) ? f.id : null;
+    sel = sel.filter(get);
+    res = Sketch.solve(sys());
+    $('sysPick').innerHTML = P.systems.map(function (s, i) { return '<option value="' + i + '"' + (i === P.active ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('');
+    if (document.activeElement !== $('projName')) $('projName').value = P.name;
+    [].forEach.call($('sysTools').querySelectorAll('[data-tool]'), function (b) { b.setAttribute('aria-pressed', b.dataset.tool === tool); });
+    [].forEach.call($('sys').querySelectorAll('[data-act]'), function (b) { if (b.dataset.act === 'undo') b.disabled = !past.length; if (b.dataset.act === 'redo') b.disabled = !future.length; if (b.dataset.act === 'delSys') b.disabled = P.systems.length < 2; });
+    $('sysSaved').textContent = saved ? 'Kept in this browser' : 'Not kept in this browser. Save the project to a file';
+    $('sysLabels').value = P.labels;
+    props(); paint(); totals(); issues(); tables(); hint();
+    if (id && $(id)) { $(id).focus(); if ($(id).select) $(id).select(); }
+  }
+
+  /* ---------- buttons, systems, files ---------- */
+  function go(id) {
+    var e = get(id); if (!e) return;
+    sel = [id]; tool = 'select'; draw = null;
+    var a = id[0] === 'd' ? get(e.a) : e, b = id[0] === 'd' ? get(e.b) : e, x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, px = x * V.z + V.x, py = y * V.z + V.y;
+    if (px < 40 || py < 40 || px > W - 40 || py > H - 40) { V.x = W / 2 - x * V.z; V.y = H / 2 - y * V.z; }
+    render();
+  }
+  function show(i) { views[P.active] = V; P.active = i; sel = []; draw = null; if (views[i]) V = views[i]; else fit(); store(); render(); }
+  function freeName(base) { var i = 1; while (P.systems.some(function (s) { return s.name === base + ' ' + i; })) i++; return base + ' ' + i; }
+  function replaceProject(p) { commit(function () { P = p; sel = []; draw = null; views = []; }); fit(); render(); }
+  var ACT = {
+    flip: function () { commit(function () { sel.map(get).forEach(function (n) { n.side = -n.side; }); }); },
+    undo: function () { travel(past, future); }, redo: function () { travel(future, past); }, del: removeSel,
+    zoomIn: function () { zoom(1.3, W / 2, H / 2); }, zoomOut: function () { zoom(1 / 1.3, W / 2, H / 2); }, fit: function () { fit(); paint(); },
+    addSys: function () { var k = sys().kind; commit(function () { views[P.active] = V; P.systems.push(Sketch.blankSystem(freeName(k === 'supply' ? 'Extract' : 'Supply'), k === 'supply' ? 'extract' : 'supply')); P.active = P.systems.length - 1; sel = []; draw = null; }); fit(); render(); },
+    copySys: function () { commit(function () { views[P.active] = V; var c = JSON.parse(JSON.stringify(sys())); c.name = freeName(c.name.replace(/ \d+$/, '')); P.systems.push(c); P.active = P.systems.length - 1; sel = []; draw = null; }); },
+    delSys: function () { if (P.systems.length < 2 || !confirm('Delete the system "' + sys().name + '"? You can bring it back with Undo.')) return; commit(function () { P.systems.splice(P.active, 1); P.active = Math.max(0, P.active - 1); sel = []; draw = null; views = []; }); fit(); render(); },
+    newProj: function () { if (confirm('Start a new project? Save the current one to a file first if you want to keep it.')) replaceProject(Sketch.blankProject()); },
+    open: function () { $('projFile').click(); },
+    saveFile: function () {
+      var a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(P, null, 1)], { type: 'application/json' })), name = (P.name || 'Vent project').replace(/[\\\/:*?"<>|\u0000-\u001f]/g, '-') + '.json';
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      $('sysSaved').textContent = 'Sent to Downloads: ' + name;
+    },
+    split: function () { // several ducts: those that are too short are left alone
+      commit(function () {
+        var s = sys(), made = [], err = null;
+        sel.slice().forEach(function (id) { if (sel.length > 1 && get(id).rise) return; var r = Sketch.splitEvery(s, id, every); if (r.error) { err = err || r; made.push(id); } else made = made.concat(r); });
+        if (made.length === sel.length) return err;
+        sel = made;
+      });
+    },
+    like: function () { var n = get(sel[0]); commit(function () { sys().terminal = { q: n.q || 1, dp: n.dp, conn: n.conn }; }); sel = []; setTool('terminal'); },
+    onlyT: function () { sel = sel.filter(function (id) { return id[0] === 'n' && air(get(id)); }); render(); }, onlyD: function () { sel = sel.filter(function (id) { return id[0] === 'd'; }); render(); }
+  };
+  $('sys').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var x = b.dataset;
+    if (x.act) ACT[x.act](); else if (x.tool) setTool(x.tool); else if (x.y) { table = x.y; tables(); } else if (x.go) go(x.go);
+    else if (x.dev) commit(function () { get(sel[0]).devices.splice(+x.dev, 1); });
+  });
+  $('sysLabels').innerHTML = Object.keys(Sketch.LABELS).map(function (k) { return '<option value="' + k + '">' + Sketch.LABELS[k] + '</option>'; }).join('');
+  $('sysLabels').addEventListener('change', function () { var v = this.value; commit(function () { P.labels = v; }); });
+  $('sysPick').addEventListener('change', function () { show(+this.value); });
+  $('projName').addEventListener('change', function () { var v = this.value.trim(); commit(function () { P.name = v; }); });
+  $('projFile').addEventListener('change', function () {
+    var f = this.files[0], r = new FileReader(); this.value = '';
+    if (!f) return;
+    r.onload = function () { var p = Sketch.parse(r.result); if (p.error) alert(p.error); else replaceProject(p.project); };
+    r.onerror = function () { alert('The file could not be read.'); };
+    r.readAsText(f);
+  });
+  new ResizeObserver(function () { // also fires when the tab is opened
+    var w = svg.clientWidth, h = svg.clientHeight, first = !W;
+    if (!w || w === W && h === H) return;
+    W = w; H = h; if (first) fit(); paint();
+  }).observe($('sysCanvas'));
+  if (!sys().nodes.length) tool = 'unit';
+  render();
 })();
 </script>
 </body>
